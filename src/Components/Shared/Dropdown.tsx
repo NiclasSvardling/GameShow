@@ -1,6 +1,7 @@
 interface DropdownProps {
   options: optionProps[]
   onChange: React.ChangeEventHandler<HTMLSelectElement>
+  className?: string
 }
 
 export interface optionProps {
@@ -8,14 +9,14 @@ export interface optionProps {
   value: string
 }
 
-export const Dropdown: React.FC<DropdownProps> = ({ options, onChange }) => {
+export const Dropdown: React.FC<DropdownProps> = ({ options, onChange, className }) => {
   return (
-    <>
-      <select onChange={onChange} className='min-w-20'>
-        {options.map((opt, index) => (
-          <option key={index}>{opt.value}</option>
-        ))}
-      </select>
-    </>
+    <select onChange={onChange} className={`min-w-20 ${className ?? ''}`}>
+      {options.map((opt, index) => (
+        <option key={index} value={opt.value}>
+          {opt.value}
+        </option>
+      ))}
+    </select>
   )
 }

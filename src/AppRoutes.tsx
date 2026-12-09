@@ -9,6 +9,9 @@ import { SurveyGuessGame } from './Components/Games/SurveyGuessGame'
 import { JeopardyGame } from './Components/Games/JeopardyGame'
 import { ControllerHeader } from './Components/Layout/ControllerHeader'
 import { StartPage } from './Components/StartPage/StartPage'
+import { MysteryImageReveal } from './Components/Games/MysteryImageReveal'
+import { ScoreboardView } from './Components/Shared/ScoreboardView'
+import { TimelineShowdown } from './Components/Games/TimelineShowdown'
 
 export const AppRoutes: React.FC = () => {
   return (
@@ -20,6 +23,9 @@ export const AppRoutes: React.FC = () => {
         <Route path='/TranslateQuiz' element={<TranslateSongQuiz />}></Route>
         <Route path='/SurveyGuess' element={<SurveyGuessGame />}></Route>
         <Route path='/JeopardyGame' element={<JeopardyGame />}></Route>
+        <Route path='/MysteryImageReveal' element={<MysteryImageReveal />}></Route>
+        <Route path='/Scoreboard' element={<ScoreboardView />}></Route>
+        <Route path='/TimelineShowdown' element={<TimelineShowdown />}></Route>
       </Route>
       <Route path='/' element={<ControllerHeader />}>
         <Route path='/controller' element={<GameShowController />}></Route>

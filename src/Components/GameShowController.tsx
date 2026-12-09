@@ -13,6 +13,7 @@ import { NiButton } from './Shared/NiButton'
 import { TriviaQuestionBox } from './Shared/TriviaQuestionbox'
 import { TriviaGameModel, TriviaQuestionModel } from '../Model/TriviaModel'
 import { TeamModel } from '../Model/TeamModel'
+import { ScoreboardView } from './Shared/ScoreboardView'
 import { TeamsFooter } from './Shared/TeamsFooter'
 import { TranslateSongGameBox } from './Shared/TranslateSongGameBox'
 import { TranslateSongModel } from '../Model/TranslateSongModel'
@@ -21,11 +22,20 @@ import { SurveryGuessModel } from '../Model/SurveryGuessModel'
 import { SurveyFieldBox } from './Shared/SurveyFieldBox'
 import { JeopardyGameModel } from '../Model/JeopardyGameModel'
 import { JeopardyGame } from './Games/JeopardyGame'
+import {
+  MYSTERY_IMAGE_GAME_VERSION,
+  MysteryImageGameState,
+} from '../Model/MysteryImageModel'
+import { TimelineShowdownState } from '../Model/TimelineShowdownModel'
+import { MysteryImageReveal } from './Games/MysteryImageReveal'
+import { TimelineShowdown } from './Games/TimelineShowdown'
 import { Dropdown, optionProps } from './Shared/Dropdown'
 import {
   fetchJeopardy,
+  fetchMysteryImageGame,
   fetchNameGame,
   fetchSurveyGame,
+  fetchTimelineShowdown,
   fetchTranslateGame,
   fetchTriviaGame,
 } from '../FakeApi'
@@ -42,7 +52,10 @@ export const GameShowController: React.FC = () => {
   const [emergencyAdd, setEmergencyAdd] = useState<string>('')
 
   const [timeForCountDown, setTimeForCountDown] = useState(0)
-  const [timer, setTimer] = useLocalStorage<number | undefined>('CountDown', undefined)
+  const [, setCountdownEndsAt] = useLocalStorage<number | undefined>(
+    'CountDownEndsAt',
+    undefined,
+  )
   const [nameGameField, setNameGameField] = useLocalStorage<NameGameModel | undefined>(
     'NameGame',
     undefined,
@@ -52,6 +65,37 @@ export const GameShowController: React.FC = () => {
     'JeopardyGame',
     undefined,
   )
+  const [mysteryImageGame, setMysteryImageGame] = useLocalStorage<
+    MysteryImageGameState | undefined
+  >('MysteryImageGame', undefined)
+  const [timelineShowdown, setTimelineShowdown] = useLocalStorage<
+    TimelineShowdownState | undefined
+  >('TimelineShowdown', undefined)
+
+  useEffect(() => {
+    if (!mysteryImageGame || mysteryImageGame.version === MYSTERY_IMAGE_GAME_VERSION) return
+
+    let active = true
+    fetchMysteryImageGame()
+      .then(rounds => {
+        if (active) {
+          setMysteryImageGame({
+            version: MYSTERY_IMAGE_GAME_VERSION,
+            rounds,
+            currentRoundIndex: 0,
+            revealLevel: 0,
+            answerRevealed: false,
+          })
+        }
+      })
+      .catch(error => {
+        console.error('Failed to update saved Mystery Image rounds:', error)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [mysteryImageGame, setMysteryImageGame])
 
   const [currentQuestion, setCurrentQuestion] = useLocalStorage<TriviaGameModel | undefined>(
     'TriviaGame',
@@ -68,6 +112,7 @@ export const GameShowController: React.FC = () => {
 
   const [addedTeam, setAddedTeam] = useState<string | undefined>()
   const [teams, setTeams] = useLocalStorage<TeamModel[] | undefined>('Teams', undefined)
+  const [gameType, setGameType] = useLocalStorage<string | undefined>('GameType', undefined)
 
   const [localAudio, setLocalAudio] = useState<string>('/GameShow/intro.mp3')
 
@@ -79,22 +124,26 @@ export const GameShowController: React.FC = () => {
     //fetchGame()
     const data = await fetchNameGame()
     const temp: NameGameModel = new NameGameModel(data)
+    setTimelineShowdown(undefined)
     setNameGameField(temp)
     setCurrentQuestion(undefined)
     setTranslateSong(undefined)
     setSurveyGuess(undefined)
     setJeopardyGame(undefined)
+    setMysteryImageGame(undefined)
     localStorage.setItem('GameType', '0')
 
     setAudioPlay({ audio: '/GameShow/Transition.mp3', play: true, seed: Math.random() })
   }
 
   const toStartpage = () => {
+    setTimelineShowdown(undefined)
     setNameGameField(undefined)
     setCurrentQuestion(undefined)
     setTranslateSong(undefined)
     setSurveyGuess(undefined)
     setJeopardyGame(undefined)
+    setMysteryImageGame(undefined)
     localStorage.setItem('GameType', '-1')
   }
 
@@ -111,11 +160,13 @@ export const GameShowController: React.FC = () => {
         isCurrent: i === 0,
       } as TriviaQuestionModel
     })
+    setTimelineShowdown(undefined)
     setCurrentQuestion({ isTransition: false, triviaQuestions: temp })
     setNameGameField(undefined)
     setTranslateSong(undefined)
     setSurveyGuess(undefined)
     setJeopardyGame(undefined)
+    setMysteryImageGame(undefined)
 
     localStorage.setItem('GameType', '1')
     setAudioPlay({ audio: '/GameShow/Transition.mp3', play: true, seed: Math.random() })
@@ -126,11 +177,13 @@ export const GameShowController: React.FC = () => {
     const translate = await fetchTranslateGame()
     const temp = translate.map(m => new TranslateSongModel(m))
 
+    setTimelineShowdown(undefined)
     setTranslateSong(temp)
     setNameGameField(undefined)
     setCurrentQuestion(undefined)
     setSurveyGuess(undefined)
     setJeopardyGame(undefined)
+    setMysteryImageGame(undefined)
     localStorage.setItem('GameType', '2')
     setAudioPlay({ audio: '/GameShow/Transition.mp3', play: true, seed: Math.random() })
   }
@@ -139,10 +192,12 @@ export const GameShowController: React.FC = () => {
     const survey = await fetchSurveyGame()
     console.log(survey)
     const temp = new SurveryGuessModel(survey)
+    setTimelineShowdown(undefined)
     setTranslateSong(undefined)
     setNameGameField(undefined)
     setCurrentQuestion(undefined)
     setJeopardyGame(undefined)
+    setMysteryImageGame(undefined)
 
     setSurveyGuess(temp)
 
@@ -153,12 +208,50 @@ export const GameShowController: React.FC = () => {
     //fetchJeopardyData()
     const jeopardy = await fetchJeopardy()
     const temp = jeopardy.map(j => new JeopardyGameModel(j))
+    setTimelineShowdown(undefined)
     setJeopardyGame(temp)
     setTranslateSong(undefined)
     setNameGameField(undefined)
     setCurrentQuestion(undefined)
     setSurveyGuess(undefined)
+    setMysteryImageGame(undefined)
     localStorage.setItem('GameType', '4')
+    setAudioPlay({ audio: '/GameShow/Transition.mp3', play: true, seed: Math.random() })
+  }
+
+  const startMysteryImageGame = async () => {
+    const rounds = await fetchMysteryImageGame()
+    setTimelineShowdown(undefined)
+    setMysteryImageGame({
+      version: MYSTERY_IMAGE_GAME_VERSION,
+      rounds,
+      currentRoundIndex: 0,
+      revealLevel: 0,
+      answerRevealed: false,
+    })
+    setNameGameField(undefined)
+    setCurrentQuestion(undefined)
+    setTranslateSong(undefined)
+    setSurveyGuess(undefined)
+    setJeopardyGame(undefined)
+    localStorage.setItem('GameType', '5')
+    setAudioPlay({ audio: '/GameShow/Transition.mp3', play: true, seed: Math.random() })
+  }
+
+  const startTimelineShowdown = async () => {
+    const rounds = await fetchTimelineShowdown()
+    setTimelineShowdown({
+      rounds,
+      currentRoundIndex: 0,
+      revealedCount: 0,
+    })
+    setNameGameField(undefined)
+    setCurrentQuestion(undefined)
+    setTranslateSong(undefined)
+    setSurveyGuess(undefined)
+    setJeopardyGame(undefined)
+    setMysteryImageGame(undefined)
+    localStorage.setItem('GameType', '7')
     setAudioPlay({ audio: '/GameShow/Transition.mp3', play: true, seed: Math.random() })
   }
 
@@ -242,7 +335,7 @@ export const GameShowController: React.FC = () => {
       return
     }
 
-    if (teams) {
+    if (teams && teams.length > 0) {
       const freeColor = possibleColors.filter(p => !teams.some(r => r.Color === p)).at(0)
       const newTeam: TeamModel = {
         TeamName: team,
@@ -274,125 +367,301 @@ export const GameShowController: React.FC = () => {
     return list
   }
 
+  const openScoreboard = () => {
+    const storedGameType = localStorage.getItem('GameType')
+    const currentGameType = storedGameType === null ? '-1' : String(JSON.parse(storedGameType))
+    localStorage.setItem('ScoreboardReturnGameType', JSON.stringify(currentGameType))
+    setGameType('6')
+  }
+
+  const closeScoreboard = () => {
+    const storedReturnGameType = localStorage.getItem('ScoreboardReturnGameType')
+    const returnGameType =
+      storedReturnGameType === null ? '-1' : String(JSON.parse(storedReturnGameType))
+    localStorage.removeItem('ScoreboardReturnGameType')
+    setGameType(returnGameType)
+  }
+
   return (
-    <>
-      <div className='flex flex-col gap-4'>
-        <div className='flex flex-row gap-16'>
-          <div>
-            <h3 className='text-white'> Add Team</h3>
-            <div className='flex gap-2'>
-              <input
-                value={addedTeam}
-                onChange={change => setAddedTeam(change.target.value)}
-                type='text'></input>
-              <NiButton Text='Add' onClick={() => addTeam(addedTeam)}></NiButton>
-            </div>
+    <main className='mx-auto flex w-full max-w-[1600px] flex-col gap-3 px-3 pb-40 pt-24 text-white'>
+      <header className='relative z-40 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan-300/20 bg-slate-950/80 px-4 py-2 shadow-[0_0_24px_rgba(34,211,238,.06)]'>
+        <div className='flex items-center gap-3'>
+          <div className='text-xs font-black uppercase tracking-[0.22em] text-cyan-300'>
+            Presenter console
           </div>
-          <div>
-            <h3 className='text-white'> Set timer</h3>
-            <div className='flex gap-2'>
-              <input
-                value={timeForCountDown}
-                onChange={change => setTimeForCountDown(Number(change.target.value))}
-                type='number'></input>
-              <NiButton Text='Add' onClick={() => setTimer(timeForCountDown)}></NiButton>
-              <NiButton Text='Cancel' onClick={() => setTimer(undefined)}></NiButton>
-            </div>
+          <span className='hidden h-4 w-px bg-cyan-300/20 sm:block' />
+          <span className='hidden items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-300 sm:inline-flex'>
+            <span className='h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400' />
+            Ready
+          </span>
+        </div>
+        <div className='flex items-center gap-2'>
+          <NiButton
+            Text='Full scoreboard'
+            className='min-h-10 px-4 py-2 text-sm'
+            onClick={openScoreboard}
+          />
+          <NiButton
+            Text='Standby'
+            className='min-h-10 border-slate-500/40 px-4 py-2 text-sm text-slate-300 shadow-none hover:border-rose-400/60 hover:bg-rose-500/10'
+            onClick={toStartpage}
+          />
+        </div>
+      </header>
+
+      <div className='grid min-w-0 gap-3 md:grid-cols-[14rem_minmax(0,1fr)] md:items-start lg:grid-cols-[17rem_minmax(0,1fr)]'>
+        <aside className='flex min-w-0 flex-col gap-3'>
+          <nav
+            aria-label='Launch a game'
+            className='grid grid-cols-2 gap-2 rounded-xl border border-cyan-300/15 bg-slate-950/75 p-2 md:grid-cols-1'>
+            <NiButton
+              Text='Name Game'
+              className='min-h-10 w-full px-2 py-2 text-xs sm:text-sm'
+              onClick={startNameGame}
+            />
+            <NiButton
+              Text='Trivia'
+              className='min-h-10 w-full px-2 py-2 text-xs sm:text-sm'
+              onClick={startTriviaGame}
+            />
+            <NiButton
+              Text='Translate Song'
+              className='min-h-10 w-full px-2 py-2 text-xs sm:text-sm'
+              onClick={startTranslateGame}
+            />
+            <NiButton
+              Text='Survey Guess'
+              className='min-h-10 w-full px-2 py-2 text-xs sm:text-sm'
+              onClick={startSurveyGuessGame}
+            />
+            <NiButton
+              Text='Jeopardy'
+              className='min-h-10 w-full px-2 py-2 text-xs sm:text-sm'
+              onClick={startJeopardyGame}
+            />
+            <NiButton
+              Text='Mystery Image'
+              className='min-h-10 w-full px-2 py-2 text-xs sm:text-sm'
+              onClick={startMysteryImageGame}
+            />
+            <NiButton
+              Text='Timeline Showdown'
+              className='min-h-10 w-full px-2 py-2 text-xs sm:text-sm'
+              onClick={startTimelineShowdown}
+            />
+          </nav>
+
+          <div className='grid gap-3'>
+            <section className='min-w-0 rounded-xl border border-cyan-300/20 bg-slate-900/80 p-4'>
+              <h2 className='mb-3 text-xs font-black uppercase tracking-[0.2em] text-cyan-300'>
+                Teams
+              </h2>
+              <div className='flex gap-2'>
+                <input
+                  value={addedTeam ?? ''}
+                  onChange={change => setAddedTeam(change.target.value)}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter') addTeam(addedTeam?.trim())
+                  }}
+                  aria-label='Team name'
+                  placeholder='Team name'
+                  className='min-w-0 flex-1 rounded-lg border border-cyan-300/25 bg-slate-950 px-3 py-2 text-sm text-white outline-none placeholder:text-slate-500 focus:border-cyan-300'
+                  type='text'
+                />
+                <NiButton
+                  Text='Add'
+                  className='px-3 py-2 text-sm'
+                  disable={!addedTeam?.trim()}
+                  onClick={() => addTeam(addedTeam?.trim())}
+                />
+              </div>
+            </section>
+
+            <section className='min-w-0 rounded-xl border border-fuchsia-300/20 bg-slate-900/80 p-4'>
+              <h2 className='mb-3 text-xs font-black uppercase tracking-[0.2em] text-fuchsia-300'>
+                Countdown
+              </h2>
+              <div className='flex flex-wrap items-center gap-2'>
+                <input
+                  value={timeForCountDown}
+                  onChange={change =>
+                    setTimeForCountDown(
+                      change.target.value === '' ? 0 : Number(change.target.value),
+                    )
+                  }
+                  min={1}
+                  step={1}
+                  aria-label='Countdown duration in seconds'
+                  className='w-24 rounded-lg border border-cyan-300/25 bg-slate-950 px-3 py-2 text-center font-mono text-white outline-none focus:border-cyan-300'
+                  type='number'
+                />
+                <span className='mr-auto text-xs text-slate-400'>seconds</span>
+                <NiButton
+                  Text='Start'
+                  className='px-3 py-2 text-sm'
+                  disable={!Number.isSafeInteger(timeForCountDown) || timeForCountDown <= 0}
+                  onClick={() => {
+                    localStorage.removeItem('CountDown')
+                    setCountdownEndsAt(Date.now() + timeForCountDown * 1000)
+                  }}
+                />
+                <NiButton
+                  Text='Clear'
+                  className='border-slate-500/40 px-3 py-2 text-sm text-slate-300 shadow-none hover:border-rose-400/60 hover:bg-rose-500/10'
+                  onClick={() => {
+                    localStorage.removeItem('CountDown')
+                    setCountdownEndsAt(undefined)
+                  }}
+                />
+              </div>
+            </section>
+
+            <section className='min-w-0 rounded-xl border border-violet-300/20 bg-slate-900/80 p-4'>
+              <h2 className='mb-3 text-xs font-black uppercase tracking-[0.2em] text-violet-300'>
+                Audio cues
+              </h2>
+              <div className='flex flex-wrap gap-2'>
+                <Dropdown
+                  className='min-h-10 min-w-28 flex-1 rounded-lg border border-violet-300/30 bg-slate-950 px-3 text-sm text-white outline-none focus:border-violet-300'
+                  onChange={event => {
+                    setLocalAudio('/GameShow/' + event.currentTarget.value + '.mp3')
+                    setAudioPlay({
+                      audio: '/GameShow/' + event.currentTarget.value + '.mp3',
+                      play: false,
+                    })
+                  }}
+                  options={getAudioDropDown()}
+                />
+                <NiButton
+                  Text='Play'
+                  className='px-3 py-2 text-sm'
+                  onClick={() => {
+                    if (audioPlay) {
+                      setAudioPlay({ audio: localAudio, play: true, seed: Math.random() })
+                    }
+                  }}
+                />
+                <NiButton
+                  Text='Pause'
+                  className='border-slate-500/40 px-3 py-2 text-sm text-slate-300 shadow-none'
+                  onClick={() => {
+                    if (audioPlay) {
+                      setAudioPlay({ audio: localAudio, play: false, seed: Math.random() })
+                    }
+                  }}
+                />
+              </div>
+            </section>
           </div>
-        </div>
+        </aside>
 
-        <div className='mb-8 flex gap-4'>
-          <NiButton Text='To start page' onClick={() => toStartpage()}></NiButton>
-          <NiButton Text='Start Name Game' onClick={() => startNameGame()}></NiButton>
-          <NiButton Text='Start Trivia Game' onClick={() => startTriviaGame()}></NiButton>
-          <NiButton Text='Start Translate Game' onClick={() => startTranslateGame()}></NiButton>
-          <NiButton Text='Start Survey Game' onClick={() => startSurveyGuessGame()}></NiButton>
-          <NiButton Text='Start Jeopardy Game' onClick={() => startJeopardyGame()}></NiButton>
-          <Dropdown
-            onChange={e => {
-              setLocalAudio('/GameShow/' + e.currentTarget.value + '.mp3')
-              setAudioPlay({ audio: '/GameShow/' + e.currentTarget.value + '.mp3', play: false })
-            }}
-            options={getAudioDropDown()}></Dropdown>
-          <NiButton
-            Text='Play'
-            onClick={() => {
-              console.log(audioPlay)
-              if (audioPlay) {
-                setAudioPlay({ audio: localAudio, play: true, seed: Math.random() })
-              }
-            }}></NiButton>
-          <NiButton
-            Text='Pause'
-            onClick={() => {
-              if (audioPlay) {
-                setAudioPlay({ audio: localAudio, play: false, seed: Math.random() })
-              }
-            }}></NiButton>
-        </div>
-
-        {nameGameField && nameGameField.NameGame.length > 0 && (
-          <>
-            <div className='text-white self-center'>
-              <div className='text-2xl '>Emergency add</div>
-              <input
-                value={emergencyAdd}
-                className='mr-4 text-black'
-                type='text'
-                onChange={change => setEmergencyAdd(change.target.value)}></input>
-              <NiButton
-                disable={emergencyAdd == ''}
-                Text='Add'
-                onClick={() => {
-                  setNameGameField({
-                    ...nameGameField,
-                    NameGame: [
-                      ...nameGameField.NameGame,
-                      {
-                        id: nameGameField.NameGame.length + 1,
-                        title: emergencyAdd,
-                        revealed: false,
-                      },
-                    ],
-                  })
-                  setEmergencyAdd('')
-                }}></NiButton>
-            </div>
-            <div
-              style={{
-                gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
-              }}
-              className='grid gap-4'>
-              {nameGameField.NameGame.map((item, index) => (
-                <div onClick={() => revealItem(item)} className='cursor-pointer' key={index}>
-                  <NameGameBox item={item} hidden={false} controllerView={true}></NameGameBox>
+        <div className='flex min-w-0 flex-col gap-3'>
+          {nameGameField && nameGameField.NameGame.length > 0 && (
+            <section className='rounded-2xl border border-fuchsia-300/20 bg-slate-950/75 p-5'>
+              <div className='mb-4 flex flex-wrap items-end gap-3'>
+                <div className='mr-auto'>
+                  <div className='text-[10px] font-black uppercase tracking-[0.25em] text-fuchsia-300'>
+                    Name Game
+                  </div>
+                  <h2 className='mt-1 text-xl font-bold'>Emergency add</h2>
                 </div>
-              ))}
-            </div>
-          </>
-        )}
-        {currentQuestion && (
-          <div className='flex flex-col items-center gap-4'>
-            <TriviaQuestionBox isController={true}></TriviaQuestionBox>
-          </div>
-        )}
-        {translateSong && localStorage.getItem('TranslateSong') && (
-          <div className='self-center'>
-            <TranslateSongGameBox controller={true}></TranslateSongGameBox>
-          </div>
-        )}
-        {surveyGuess && localStorage.getItem('SurveyGuess') && (
-          <div>
-            <SurveyFieldBox controller={true}></SurveyFieldBox>
-          </div>
-        )}
-        {jeopardyGame && jeopardyGame?.length > 0 && (
-          <div>
-            <JeopardyGame isController={true}></JeopardyGame>
-          </div>
-        )}
+                <input
+                  value={emergencyAdd}
+                  onChange={change => setEmergencyAdd(change.target.value)}
+                  aria-label='Emergency Name Game item'
+                  placeholder='Add an item'
+                  className='min-w-0 rounded-lg border border-fuchsia-300/25 bg-slate-900 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-fuchsia-300'
+                  type='text'
+                />
+                <NiButton
+                  disable={emergencyAdd.trim() === ''}
+                  Text='Add item'
+                  onClick={() => {
+                    setNameGameField({
+                      ...nameGameField,
+                      NameGame: [
+                        ...nameGameField.NameGame,
+                        {
+                          id: nameGameField.NameGame.length + 1,
+                          title: emergencyAdd.trim(),
+                          revealed: false,
+                        },
+                      ],
+                    })
+                    setEmergencyAdd('')
+                  }}
+                />
+              </div>
+              <div
+                style={{
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
+                }}
+                className='grid gap-4'>
+                {nameGameField.NameGame.map((item, index) => (
+                  <div onClick={() => revealItem(item)} className='cursor-pointer' key={index}>
+                    <NameGameBox item={item} hidden={false} controllerView />
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {currentQuestion && (
+            <section className='rounded-2xl border border-cyan-300/20 bg-slate-950/70 p-5'>
+              <div className='mb-4 text-[10px] font-black uppercase tracking-[0.25em] text-cyan-300'>
+                Active round // Trivia
+              </div>
+              <div className='flex flex-col items-center gap-4'>
+                <TriviaQuestionBox isController />
+              </div>
+            </section>
+          )}
+          {translateSong && localStorage.getItem('TranslateSong') && (
+            <section className='rounded-2xl border border-fuchsia-300/20 bg-slate-950/70 p-5'>
+              <div className='mb-4 text-[10px] font-black uppercase tracking-[0.25em] text-fuchsia-300'>
+                Active round // Translate Song
+              </div>
+              <div className='self-center'>
+                <TranslateSongGameBox controller />
+              </div>
+            </section>
+          )}
+          {surveyGuess && localStorage.getItem('SurveyGuess') && (
+            <section className='rounded-2xl border border-cyan-300/20 bg-slate-950/70 p-4 sm:p-5'>
+              <div className='mb-4 text-[10px] font-black uppercase tracking-[0.25em] text-cyan-300'>
+                Active round // Survey Guess
+              </div>
+              <SurveyFieldBox controller />
+            </section>
+          )}
+          {jeopardyGame && jeopardyGame.length > 0 && (
+            <section className='rounded-2xl border border-amber-300/20 bg-slate-950/70 p-5'>
+              <div className='mb-4 text-[10px] font-black uppercase tracking-[0.25em] text-amber-300'>
+                Active round // Jeopardy
+              </div>
+              <JeopardyGame isController />
+            </section>
+          )}
+          {mysteryImageGame && (
+            <section className='rounded-2xl border border-fuchsia-300/20 bg-slate-950/70 p-5'>
+              <div className='mb-4 text-[10px] font-black uppercase tracking-[0.25em] text-fuchsia-300'>
+                Active round // Mystery Image
+              </div>
+              <MysteryImageReveal isController />
+            </section>
+          )}
+          {timelineShowdown && (
+            <section className='rounded-2xl border border-cyan-300/20 bg-slate-950/70 p-5'>
+              <div className='mb-4 text-[10px] font-black uppercase tracking-[0.25em] text-cyan-300'>
+                Active round // Timeline Showdown
+              </div>
+              <TimelineShowdown isController />
+            </section>
+          )}
+        </div>
       </div>
       <TeamsFooter isController={true}></TeamsFooter>
-    </>
+      {gameType === '6' && <ScoreboardView onClose={closeScoreboard} />}
+    </main>
   )
 }

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "technology",
+    "category": "TECH MILESTONES",
+    "title": "Put these breakthroughs in order",
+    "events": [
+      { "id": "web", "description": "The World Wide Web becomes publicly available", "year": 1991 },
+      { "id": "iphone", "description": "The first iPhone is released", "year": 2007 },
+      { "id": "email", "description": "The first network email is sent", "year": 1971 },
+      { "id": "google", "description": "Google is founded", "year": 1998 }
+    ]
+  },
+  {
+    "id": "space",
+    "category": "SPACE EXPLORATION",
+    "title": "Order these journeys beyond Earth",
+    "events": [
+      { "id": "voyager", "description": "Voyager 1 launches", "year": 1977 },
+      { "id": "iss", "description": "The first module of the International Space Station launches", "year": 1998 },
+      { "id": "moon", "description": "Apollo 11 lands the first humans on the Moon", "year": 1969 },
+      { "id": "gagarin", "description": "Yuri Gagarin becomes the first human in space", "year": 1961 }
+    ]
+  },
+  {
+    "id": "movies",
+    "category": "MOVIE MOMENTS",
+    "title": "When did these films arrive?",
+    "events": [
+      { "id": "frozen", "description": "Frozen premieres in theaters", "year": 2013 },
+      { "id": "star-wars", "description": "The first Star Wars film is released", "year": 1977 },
+      { "id": "toy-story", "description": "Toy Story becomes the first fully computer-animated feature film", "year": 1995 },
+      { "id": "harry-potter", "description": "Harry Potter and the Philosopher's Stone film is released", "year": 2001 }
+    ]
+  }
+]

@@ -29,6 +29,15 @@ export const GamePageNavigator: React.FC = () => {
         case '4':
           navigate('JeopardyGame')
           break
+        case '5':
+          navigate('MysteryImageReveal')
+          break
+        case '6':
+          navigate('Scoreboard')
+          break
+        case '7':
+          navigate('TimelineShowdown')
+          break
       }
     }
   }, [gameType, navigate])
@@ -83,7 +92,7 @@ export const GamePageNavigator: React.FC = () => {
   return (
     <>
       <Outlet />
-      <TeamsFooter></TeamsFooter>
+      {gameType !== '6' && <TeamsFooter />}
     </>
   )
 }
