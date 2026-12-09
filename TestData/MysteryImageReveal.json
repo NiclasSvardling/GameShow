@@ -1,0 +1,26 @@
+[
+  {
+    "id": "police-team",
+    "category": "PEOPLE AT WORK",
+    "image": "/GameShow/Police.jpg",
+    "answer": "A police tactical team"
+  },
+  {
+    "id": "oliva",
+    "category": "CELEBRATIONS",
+    "image": "/GameShow/olivaHöhippa.png",
+    "answer": "Oliva's bachelorette party"
+  },
+  {
+    "id": "daily-double",
+    "category": "GAMESHOW",
+    "image": "/GameShow/DailyDouble.jpg",
+    "answer": "Daily Double"
+  },
+  {
+    "id": "cyber-world",
+    "category": "DIGITAL WORLDS",
+    "image": "/GameShow/bg_cyber.png",
+    "answer": "A cyberpunk world"
+  }
+]
