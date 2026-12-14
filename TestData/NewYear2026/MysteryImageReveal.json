@@ -1,0 +1,44 @@
+[
+  {
+    "id": "friends-celebration",
+    "category": "PARTY SNAPSHOT",
+    "image": "/GameShow/TestData/NewYear2026/NewYear2026ImageQuiz/30x3-68.jpg",
+    "answer": "Four friends at a celebration"
+  },
+  {
+    "id": "sunset-baby",
+    "category": "GOLDEN HOUR",
+    "image": "/GameShow/TestData/NewYear2026/NewYear2026ImageQuiz/IMG20260822200352.jpg",
+    "answer": "A man holding a baby at sunset"
+  },
+  {
+    "id": "shooting-range",
+    "category": "AIMING HIGH",
+    "image": "/GameShow/TestData/NewYear2026/NewYear2026ImageQuiz/PXL_20250911_102756833.PORTRAIT.jpg",
+    "answer": "A visit to an indoor shooting range"
+  },
+  {
+    "id": "party-story",
+    "category": "PARTY MOMENT",
+    "image": "/GameShow/TestData/NewYear2026/NewYear2026ImageQuiz/Snapchat-1328800816.jpg",
+    "answer": "A friend telling a story at a party"
+  },
+   {
+    "id": "climb",
+    "category": "On top of the world",
+    "image": "/GameShow/TestData/NewYear2026/NewYear2026ImageQuiz/climb.jpg",
+    "answer": "Alex Honnold climbing Skyscraper"
+  },
+   {
+    "id": "punch-monkey",
+    "category": "Viral animal",
+    "image": "/GameShow/TestData/NewYear2026/NewYear2026ImageQuiz/default.png",
+    "answer": "Punch the monkey holding a stuffed orangutan"
+  },
+   {
+    "id": "rise",
+    "category": "Movie",
+    "image": "/GameShow/TestData/NewYear2026/NewYear2026ImageQuiz/rise.jpg",
+    "answer": "Rise of the beasts movie poster"
+  }
+]

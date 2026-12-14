@@ -1,0 +1,218 @@
+[
+  {
+    "id": 0,
+    "theme": "Vinter-OS 2026",
+    "questions": [
+      {
+        "id": 0,
+        "question": "Vinter-OS 2026 arrangerades i detta land.",
+        "answer": "Vad är Italien?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 1,
+        "question": "Den alpina orten i namnet Milano-Cortina, känd för sina Dolomiter.",
+        "answer": "Vad är Cortina d'Ampezzo?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 2,
+        "question": "Denna norske längdskidåkare tog sex guldmedaljer under spelen.",
+        "answer": "Vem är Johannes Høsflot Klæbo?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 3,
+        "question": "Sporten med stighudar uppför berget och fartfylld åkning nerför gjorde OS-debut 2026.",
+        "answer": "Vad är skidalpinism?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 4,
+        "question": "Tina och Milo var spelen maskotar. Vilket slags djur var de?",
+        "answer": "Vad är hermeliner?",
+        "isDailyDouble": false
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "theme": "Fotbolls-VM 2026",
+    "questions": [
+      {
+        "id": 0,
+        "question": "För första gången delades värdskapet mellan tre länder: dessa.",
+        "answer": "Vilka är Kanada, Mexiko och USA?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 1,
+        "question": "Så många lag deltog i det utökade mästerskapet.",
+        "answer": "Hur många är 48?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 2,
+        "question": "Detta land blev först att stå värd för herrarnas fotbolls-VM tre gånger.",
+        "answer": "Vad är Mexiko?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 3,
+        "question": "Dessa två lag möttes i finalen.",
+        "answer": "Vilka är Spanien och Argentina?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 4,
+        "question": "Laget som vann finalen med 1–0.",
+        "answer": "Vilket är Spanien?",
+        "isDailyDouble": false
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "theme": "2026: musik, film & show",
+    "questions": [
+      {
+        "id": 0,
+        "question": "Den här artisten stod för halvtidsshowen på Super Bowl LX.",
+        "answer": "Vem är Bad Bunny?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 1,
+        "question": "Detta land vann Eurovision Song Contest 2026.",
+        "answer": "Vilket är Bulgarien?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 2,
+        "question": "DARA:s vinnarlåt i Eurovision hette så här.",
+        "answer": "Vad är \"Bangaranga\"?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 3,
+        "question": "Den här filmen vann Oscar för bästa film vid galan 2026.",
+        "answer": "Vad är \"One Battle After Another\"?",
+        "isDailyDouble": true
+      },
+      {
+        "id": 4,
+        "question": "Eurovision-finalen 2026 hölls i denna europeiska huvudstad.",
+        "answer": "Vad är Wien?",
+        "isDailyDouble": false
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "theme": "Memehistoria",
+    "questions": [
+      {
+        "id": 0,
+        "question": "Hunden i \"Doge\"-memet är av denna japanska hundras.",
+        "answer": "Vad är shiba inu?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 1,
+        "question": "Att lura någon att öppna en länk till Rick Astleys \"Never Gonna Give You Up\" kallas så här.",
+        "answer": "Vad är att bli Rickrollad?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 2,
+        "question": "Den här katten spelar keyboard och blev en tidig viral videosuccé.",
+        "answer": "Vad är Keyboard Cat?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 3,
+        "question": "I detta meme vänder sig en man om för att titta på någon annan medan hans flickvän stirrar surt.",
+        "answer": "Vad är \"Distracted Boyfriend\"?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 4,
+        "question": "Den här blå katten med en Pop-Tart-kropp lämnar en regnbåge efter sig.",
+        "answer": "Vad är Nyan Cat?",
+        "isDailyDouble": false
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "theme": "Djurens märkliga superkrafter",
+    "questions": [
+      {
+        "id": 0,
+        "question": "En bläckfisk har så många hjärtan.",
+        "answer": "Vad är tre?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 1,
+        "question": "Ämnesgruppen i kräftdjur och alger som bidrar till flamingons rosa fjäderdräkt.",
+        "answer": "Vad är karotenoider?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 2,
+        "question": "Detta australiska pungdjur är känt för sin kubformade spillning.",
+        "answer": "Vad är en wombat?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 3,
+        "question": "Denna salamander kan återbilda bland annat förlorade ben.",
+        "answer": "Vad är en axolotl?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 4,
+        "question": "Denna fågel kan hovra och flyga baklänges.",
+        "answer": "Vad är en kolibri?",
+        "isDailyDouble": false
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "theme": "Oväntat i köket",
+    "questions": [
+      {
+        "id": 0,
+        "question": "Den gröna frukten som mosas till guacamole.",
+        "answer": "Vad är avokado?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 1,
+        "question": "Surkål får sin syrliga smak när denna grönsak fermenteras.",
+        "answer": "Vad är vitkål?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 2,
+        "question": "Pastasorten vars namn betyder \"fjärilar\" och ofta ser ut som små rosetter.",
+        "answer": "Vad är farfalle?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 3,
+        "question": "Det japanska ordet för den mustiga \"femte smaken\", vid sidan av sött, surt, salt och beskt.",
+        "answer": "Vad är umami?",
+        "isDailyDouble": false
+      },
+      {
+        "id": 4,
+        "question": "Den här svenska bullen gömmer ofta mandelmassa under locket och serveras med grädde.",
+        "answer": "Vad är en semla?",
+        "isDailyDouble": false
+      }
+    ]
+  }
+]
