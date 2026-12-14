@@ -1,6 +1,8 @@
 import { GameNameModel, JeopardyModel, SurveyGameModel, TranslateSongQuizModel, TriviaQuestion } from "./generatedApi";
 import { MysteryImageRound } from "./Model/MysteryImageModel";
 import { TimelineShowdownRound } from "./Model/TimelineShowdownModel";
+import { RealOrFakeHeadline } from "./Model/RealOrFakeHeadlineModel";
+import { PoetryOrNoetryRound } from "./Model/PoetryOrNoetryModel";
 
 
 export const fetchNameGame = async (): Promise<GameNameModel> => {
@@ -14,7 +16,7 @@ export const fetchNameGame = async (): Promise<GameNameModel> => {
 
 
 export const fetchJeopardy = async (): Promise<JeopardyModel[]> => {
-    const response = await fetch(`${window.location.origin}/GameShow/TestData/JeopardyData.json`);
+    const response = await fetch(`${window.location.origin}/GameShow/TestData/NewYear2026/JeopardyData.json`);
     if (!response.ok) {
         throw new Error('Network response was not ok');
     }
@@ -44,7 +46,7 @@ export const fetchSurveyGame = async (): Promise<SurveyGameModel> => {
 
 
 export const fetchTriviaGame = async (): Promise<TriviaQuestion[]> => {
-    const response = await fetch(`${window.location.origin}/GameShow/TestData/NewYear2025.json`);
+    const response = await fetch(`${window.location.origin}/GameShow/TestData/NewYear2026/NewYear2026.json`);
     if (!response.ok) {
         throw new Error('Network response was not ok');
     }
@@ -53,7 +55,7 @@ export const fetchTriviaGame = async (): Promise<TriviaQuestion[]> => {
 };
 
 export const fetchMysteryImageGame = async (): Promise<MysteryImageRound[]> => {
-    const response = await fetch(`${window.location.origin}/GameShow/TestData/MysteryImageReveal.json`);
+    const response = await fetch(`${window.location.origin}/GameShow/TestData/NewYear2026/MysteryImageReveal.json`);
     if (!response.ok) {
         throw new Error('Network response was not ok');
     }
@@ -62,10 +64,28 @@ export const fetchMysteryImageGame = async (): Promise<MysteryImageRound[]> => {
 };
 
 export const fetchTimelineShowdown = async (): Promise<TimelineShowdownRound[]> => {
-    const response = await fetch(`${window.location.origin}/GameShow/TestData/TimelineShowdown.json`);
+    const response = await fetch(`${window.location.origin}/GameShow/TestData/NewYear2026/TimelineShowdown.json`);
     if (!response.ok) {
         throw new Error('Network response was not ok');
     }
     const data: TimelineShowdownRound[] = await response.json();
+    return data;
+};
+
+export const fetchRealOrFakeHeadlines = async (): Promise<RealOrFakeHeadline[]> => {
+    const response = await fetch(`${window.location.origin}/GameShow/TestData/NewYear2026/RealOrFakeHeadlines.json`);
+    if (!response.ok) {
+        throw new Error('Network response was not ok');
+    }
+    const data: RealOrFakeHeadline[] = await response.json();
+    return data;
+};
+
+export const fetchPoetryOrNoetry = async (): Promise<PoetryOrNoetryRound[]> => {
+    const response = await fetch(`${window.location.origin}/GameShow/TestData/NewYear2026/PoetryOrNoetry.json`);
+    if (!response.ok) {
+        throw new Error('Network response was not ok');
+    }
+    const data: PoetryOrNoetryRound[] = await response.json();
     return data;
 };

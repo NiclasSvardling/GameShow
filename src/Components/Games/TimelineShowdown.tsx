@@ -1,10 +1,28 @@
 import useLocalStorage from '../../Hooks/localStorageHook'
-import { TimelineShowdownState } from '../../Model/TimelineShowdownModel'
+import {
+  TimelineShowdownEvent,
+  TimelineShowdownState,
+} from '../../Model/TimelineShowdownModel'
 import { NiButton } from '../Shared/NiButton'
 
 interface TimelineShowdownProps {
   isController?: boolean
 }
+
+const eventDateFormatter = new Intl.DateTimeFormat('sv-SE', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+const getEventTimestamp = (event: TimelineShowdownEvent) =>
+  event.date ? Date.parse(`${event.date}T00:00:00Z`) : Date.UTC(event.year, 0, 1)
+
+const formatEventDate = (event: TimelineShowdownEvent) =>
+  event.date
+    ? eventDateFormatter.format(new Date(`${event.date}T00:00:00Z`))
+    : String(event.year)
 
 export const TimelineShowdown: React.FC<TimelineShowdownProps> = ({ isController }) => {
   const [game, setGame] = useLocalStorage<TimelineShowdownState | undefined>(
@@ -24,7 +42,9 @@ export const TimelineShowdown: React.FC<TimelineShowdownProps> = ({ isController
   if (!round) return null
 
   const orderedEvents = [...round.events].sort(
-    (first, second) => first.year - second.year || first.id.localeCompare(second.id),
+    (first, second) =>
+      getEventTimestamp(first) - getEventTimestamp(second) ||
+      first.id.localeCompare(second.id),
   )
   const revealedCount = Math.max(0, Math.min(game.revealedCount, orderedEvents.length))
   const revealedEvents = orderedEvents.slice(0, revealedCount)
@@ -146,7 +166,7 @@ export const TimelineShowdown: React.FC<TimelineShowdownProps> = ({ isController
                       {event.description}
                     </span>
                     <span className='text-2xl font-black tabular-nums text-amber-200'>
-                      {event.year}
+                      {formatEventDate(event)}
                     </span>
                   </li>
                 ))}
@@ -223,7 +243,7 @@ export const TimelineShowdown: React.FC<TimelineShowdownProps> = ({ isController
               {orderedEvents.map((event, index) => (
                 <li key={event.id} className='text-sm text-slate-300'>
                   <span className='mr-2 font-black text-cyan-300'>{index + 1}.</span>
-                  {event.year} — {event.description}
+                  {formatEventDate(event)} — {event.description}
                 </li>
               ))}
             </ol>

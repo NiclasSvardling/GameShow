@@ -2,6 +2,7 @@ export interface TimelineShowdownEvent {
   id: string
   description: string
   year: number
+  date?: string
 }
 
 export interface TimelineShowdownRound {

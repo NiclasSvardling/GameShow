@@ -1,10 +1,17 @@
-export const MYSTERY_IMAGE_GAME_VERSION = 2
+export const MYSTERY_IMAGE_GAME_VERSION = 3
 
 export interface MysteryImageRound {
   id: string
   category: string
   image: string
   answer: string
+  imageAttribution?: {
+    text: string
+    sourceUrl: string
+    sourceLabel: string
+    licenseUrl?: string
+    licenseLabel?: string
+  }
 }
 
 export interface MysteryImageGameState {

@@ -189,6 +189,32 @@ export const MysteryImageReveal: React.FC<MysteryImageRevealProps> = ({ isContro
           )}
         </div>
 
+        {currentRound.imageAttribution && (
+          <div className='mt-2 text-center text-xs text-slate-400'>
+            {currentRound.imageAttribution.text}{' · '}
+            <a
+              href={currentRound.imageAttribution.sourceUrl}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='text-cyan-300 underline decoration-cyan-300/40 underline-offset-2'>
+              {currentRound.imageAttribution.sourceLabel}
+            </a>
+            {currentRound.imageAttribution.licenseLabel &&
+              currentRound.imageAttribution.licenseUrl && (
+                <>
+                  {' · '}
+                  <a
+                    href={currentRound.imageAttribution.licenseUrl}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='text-cyan-300 underline decoration-cyan-300/40 underline-offset-2'>
+                    {currentRound.imageAttribution.licenseLabel}
+                  </a>
+                </>
+              )}
+          </div>
+        )}
+
         <div className='mt-4 flex items-center justify-between text-xs font-bold uppercase tracking-[0.2em] text-slate-400'>
           <span>Clarity {revealLevel + 1} / {MAX_REVEAL_LEVEL + 1}</span>
           <span>{game.answerRevealed ? 'Round revealed' : 'Decode the image'}</span>

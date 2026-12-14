@@ -38,6 +38,12 @@ export const GamePageNavigator: React.FC = () => {
         case '7':
           navigate('TimelineShowdown')
           break
+        case '8':
+          navigate('RealOrFakeHeadlines')
+          break
+        case '9':
+          navigate('PoetryOrNoetry')
+          break
       }
     }
   }, [gameType, navigate])

@@ -113,12 +113,10 @@ export const JeopardyGame: React.FC<JeopardyGameProps> = ({ isController }) => {
                     </div>
                   </React.Fragment>
                 ))}
-                ;
               </div>
             </div>
           </React.Fragment>
         ))}
-        ;
       </div>
     </>
   )

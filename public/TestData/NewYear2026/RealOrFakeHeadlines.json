@@ -1,0 +1,98 @@
+[
+  {
+    "id": "face-lettuce",
+    "category": "MAT & REKLAM",
+    "headline": "I Japan såldes 10 000 salladshuvuden med skådespelaren Tatsuya Fujiwaras ansikte.",
+    "isReal": true,
+    "explanation": "Äkta. Ansiktet satt på salladens omslag, som också hade en QR-kod med recept. Det var en kampanj mot matsvinn.",
+    "sourceLabel": "SoraNews24",
+    "sourceUrl": "https://soranews24.com/2026/07/25/face-lettuce-appears-in-japan-with-the-face-of-death-notes-light-yagami-but-why/"
+  },
+  {
+    "id": "lettuce-leaves",
+    "category": "MAT & REKLAM",
+    "headline": "En japansk kampanj tryckte Tatsuya Fujiwaras ansikte direkt på 10 000 salladsblad.",
+    "isReal": false,
+    "explanation": "Fejk. Ansiktet trycktes på pappersomslagen runt salladshuvudena, inte på bladen."
+  },
+  {
+    "id": "jimothy-zoo",
+    "category": "MEME & INTERNET",
+    "headline": "Efter sitt virala genombrott flyttade tvättbjörnen Jimothy till ett djurreservat i Ohio.",
+    "isReal": false,
+    "explanation": "Fejk. Jimothy är en viral tvättbjörn, men det finns ingen rapport om att han flyttat till ett djurreservat."
+  },
+  {
+    "id": "jimothy-raccoon",
+    "category": "MEME & INTERNET",
+    "headline": "En tvättbjörn som kallas Jimothy blev ett mega-meme på nätet.",
+    "isReal": true,
+    "explanation": "Äkta. Jimothy blev en av årets stora djurvirala favoriter och uppmärksammades av BBC.",
+    "sourceLabel": "BBC",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1BZWJGRnZUZVpTZkFfQXdpQTFHbTVvUVI2VXVuZUszLXUwZ0hOdWpOUHZwTjRyWGx6SmV0ZThtUmVqRHF0a3JLcjIzcGl6TG1wblpLNGNXZEx0QQ?oc=5"
+  },
+  {
+    "id": "zillow-prank",
+    "category": "BOSTAD",
+    "headline": "Zillow testade 2026 en tjänst där köpare kunde boka videovisning medan ägaren fortfarande bodde i huset.",
+    "isReal": false,
+    "explanation": "Fejk. Zillow lanserade ingen sådan visningstjänst under 2026."
+  },
+  {
+    "id": "spatula-hero",
+    "category": "VIRALA KLIPP",
+    "headline": "En stekspadebeväpnad person hoppade genom ett In-N-Out-fönster för att skydda personalen.",
+    "isReal": true,
+    "explanation": "Äkta. En viral händelse i Kalifornien fick smeknamnet \"Spatula Hero\" efter att personen tog sig in genom restaurangfönstret för att hjälpa personalen.",
+    "sourceLabel": "Los Angeles Times",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNLWIwTFZXMHpDSHVQWWk4T24zRVZoalFCZnhzaWoxQ1hkRVpZWjVPWVdkN1NUUHpIeEZ1dnVrM2pOWFZ4Y2VhdlV1Z1dzZG9JRGpSSVE5WXhCWG5LRFZQMzJwb19OaW9lY09GTWFfdGVxTExfN1IzMlZhb0NrVExObGtld0xOUzFXdG15aG4yY0pYYUI4WW1kZlJ6N09ETDNaWjhFakNoM2M1bFJGc0RWdXFRQjEySGEtZkFIcjV5NA?oc=5"
+  },
+  {
+    "id": "wildlife-pets",
+    "category": "LOS ANGELES",
+    "headline": "Den nya djurbron i Los Angeles fick en separat gångväg för hundar och deras ägare.",
+    "isReal": false,
+    "explanation": "Fejk. Djurpassagen är avsedd för vilda djur och har ingen separat hundpromenad."
+  },
+  {
+    "id": "wildlife-crossing",
+    "category": "LOS ANGELES",
+    "headline": "Världens största djurpassage öppnade över en motorväg i Los Angeles-området.",
+    "isReal": true,
+    "explanation": "Äkta. Wallis Annenberg Wildlife Crossing byggdes över motorväg 101 för att ge djur en säker passage.",
+    "sourceLabel": "The Guardian",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNLS1FdXg0UE5yNVg1VWM4QTRhWFRtMWJ4LTNTa1ZfbFVIaU4yb0lrQ1lNQWZoS2hqVkp5YTNlUUdmbGJnTUtPUndlTjhpUG9aOEpyUWlPRkk4UDB5dnlxcWN4aXhIRkRFall5Mk1yd0xEblh3eG8wMlQyTlJsNzBJX3RKc1FKRmJhN1hGMA?oc=5"
+  },
+  {
+    "id": "spatula-stunt",
+    "category": "VIRALA KLIPP",
+    "headline": "\"Spatula Hero\" visade sig vara en In-N-Out-anställd som spelade in ett reklamtrick.",
+    "isReal": false,
+    "explanation": "Fejk. Händelsen var ingen reklamkampanj; personen ingrep för att hjälpa restaurangpersonalen."
+  },
+  {
+    "id": "cactus-elk",
+    "category": "DJUR",
+    "headline": "En älg med horn som liknade en kaktus blev en viral sensation.",
+    "isReal": true,
+    "explanation": "Äkta. En ovanlig tjurälg från Idaho fick uppmärksamhet för sin taggiga, kaktusliknande hornkrona.",
+    "sourceLabel": "The Lewiston Tribune",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNNGhwNVRsRUFuNFdXM1NpcEpmaHNSMjRNQmlPNl9TUkgyZWk3WmJzV19CRlVHTzNyTlZhT2NmLTJUODhKOVdlSmY0UzRVUzBiRGk4d21CR0ZjNUYtXy1JeTYyUkd3S1dzbWxRWFBqWk05a3Y0ZlNnYVFmVF9tUWVKcTQ4Q25JYzRSSF9vWDE1OEZaVk5ZQk1ja0xXbXZBV2lwR0EyRTMxZEp4a0lySVVZRg?oc=5"
+  },
+  {
+    "id": "cactus-elk-literal",
+    "category": "DJUR",
+    "headline": "En jägare i Idaho hittade en kaktus som hade fastnat i en älgs horn.",
+    "isReal": false,
+    "explanation": "Fejk. Den verkliga älgen kallades \"cactus bull\" på grund av sina kaktusliknande horn; ingen kaktus satt fast där."
+  },
+  {
+    "id": "zillow-occupant",
+    "category": "BOSTAD",
+    "headline": "En kvinna i Colorado kämpade mot en viral bostadsannons på Zillow – trots att hon fortfarande bodde i huset.",
+    "isReal": true,
+    "explanation": "Äkta. Huset lades ut till försäljning medan kvinnan bodde kvar, och annonsen beskrev henne som den boende som köparen skulle behöva få bort.",
+    "sourceLabel": "Cleveland.com",
+    "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNaE11cmwxNU5EVi1ZWEs4U1RobXhpTmJuTUZCaHF6VDE0OTJrOExFQ0VNVHd6OG4yVmQzSjdpT0s2MzdDOWFFSlpOV0JJclp0V3phczhmRXBhV1R4dXpZcG13TUgxcFNuXzhGUFE4SjRkSWtFYU9aM3NYWWxQMDhvV3czQVFqaGlQNDVxTnJwNmFsN1NZYTV6UW5XRUR1MWVEWEhaUmV5WDPSAbwBQVVfeXFMT3pieWJ6OHZacERCVTI2blJ4YlJwT3R4XzFtUVdPVFJnVmdGRVNDd09QNWw1ZllPQ3E4SHktaDBMckluREZmSkpFaF91X29MZEV5WmJXQWxqMm9za3VNNEJWSi03QXNSOW14b2dQaWtkX0FiVFFkQ0dwSUJRSTh1RWRvOTJkTXFNYjl1cHplZDdaUUs3b1c1WXgzaVo5YUhqcnQzSm0wTGVLMlBqSmc4MWNOd19DWDRCdVVvaWI?oc=5"
+  }
+]

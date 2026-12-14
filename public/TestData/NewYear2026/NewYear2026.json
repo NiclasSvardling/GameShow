@@ -1,0 +1,192 @@
+[
+  {
+    "id": 1,
+    "question": "Vilket djur blev oväntad internetkändis under 2026 som \"Punch\"?",
+    "options": [
+      { "id": 2, "optionText": "En utter", "isCorrect": false },
+      { "id": 3, "optionText": "En pingvin", "isCorrect": false },
+      { "id": 1, "optionText": "En apa", "isCorrect": true },
+      { "id": 4, "optionText": "En capybara", "isCorrect": false }
+    ]
+  },
+  {
+    "id": 2,
+    "question": "Vad höll Punch ofta i famnen på de virala bilderna?",
+    "options": [
+      { "id": 1, "optionText": "En uppstoppad orangutang", "isCorrect": true },
+      { "id": 2, "optionText": "En gul badanka", "isCorrect": false },
+      { "id": 3, "optionText": "En fotboll", "isCorrect": false },
+      { "id": 4, "optionText": "En leksaksrobot", "isCorrect": false }
+    ]
+  },
+  {
+    "id": 3,
+    "question": "Vad handlade TikTok-memet \"365 Buttons\" främst om?",
+    "options": [
+      { "id": 2, "optionText": "Att bära en ny outfit varje dag", "isCorrect": false },
+      { "id": 3, "optionText": "Att trycka på en knapp varje timme", "isCorrect": false },
+      { "id": 4, "optionText": "Att samla in pengar till en välgörenhet", "isCorrect": false },
+      { "id": 1, "optionText": "Att inte behöva förklara varje beslut för alla", "isCorrect": true }
+    ]
+  },
+  {
+    "id": 4,
+    "question": "Varför blev Kris Jenners bild en lyckosymbol i virala kinesiska inlägg?",
+    "options": [
+      { "id": 2, "optionText": "Hon utsågs till Kinas nya kulturminister", "isCorrect": false },
+      { "id": 1, "optionText": "Hon förknippades med rikedom och framgång", "isCorrect": true },
+      { "id": 3, "optionText": "Hon lanserade en kinesisk matlagningsserie", "isCorrect": false },
+      { "id": 4, "optionText": "Hon blev maskot för vinter-OS", "isCorrect": false }
+    ]
+  },
+  {
+    "id": 5,
+    "question": "Vilka artister syns i klippet som AI-trenden \"Hotel Lobby\" utgår från?",
+    "options": [
+      { "id": 2, "optionText": "Drake och The Weeknd", "isCorrect": false },
+      { "id": 1, "optionText": "Quavo och Takeoff", "isCorrect": true },
+      { "id": 3, "optionText": "Kendrick Lamar och SZA", "isCorrect": false },
+      { "id": 4, "optionText": "Post Malone och Morgan Wallen", "isCorrect": false }
+    ]
+  },
+  {
+    "id": 6,
+    "question": "Vilket talpar blev en viral TikTok-fras och fick en egen dag den 7 juni?",
+    "options": [
+      { "id": 2, "optionText": "3-4", "isCorrect": false },
+      { "id": 3, "optionText": "8-9", "isCorrect": false },
+      { "id": 4, "optionText": "2-5", "isCorrect": false },
+      { "id": 1, "optionText": "6-7", "isCorrect": true }
+    ]
+  },
+  {
+    "id": 7,
+    "question": "Vilken huvudbonad gjorde John Travolta till ett viralt snackisämne?",
+    "options": [
+      { "id": 1, "optionText": "En basker", "isCorrect": true },
+      { "id": 2, "optionText": "En cowboyhatt", "isCorrect": false },
+      { "id": 3, "optionText": "En studentmössa", "isCorrect": false },
+      { "id": 4, "optionText": "En stråhatt", "isCorrect": false }
+    ]
+  },
+  {
+    "id": 8,
+    "question": "Vem gjorde en viral cover av Feists låt \"My Moon My Man\"?",
+    "options": [
+      { "id": 2, "optionText": "Shawn Mendes", "isCorrect": false },
+      { "id": 3, "optionText": "Harry Styles", "isCorrect": false },
+      { "id": 1, "optionText": "FINNEAS", "isCorrect": true },
+      { "id": 4, "optionText": "Charlie Puth", "isCorrect": false }
+    ]
+  },
+  {
+    "id": 9,
+    "question": "Vilken artist toppade Spotifys globala Wrapped-lista för femte gången?",
+    "options": [
+      { "id": 2, "optionText": "Taylor Swift", "isCorrect": false },
+      { "id": 3, "optionText": "The Weeknd", "isCorrect": false },
+      { "id": 4, "optionText": "Drake", "isCorrect": false },
+      { "id": 1, "optionText": "Bad Bunny", "isCorrect": true }
+    ]
+  },
+  {
+    "id": 10,
+    "question": "Vem stod för halvtidsshowen under Super Bowl 2026?",
+    "options": [
+      { "id": 2, "optionText": "Beyoncé", "isCorrect": false },
+      { "id": 1, "optionText": "Bad Bunny", "isCorrect": true },
+      { "id": 3, "optionText": "Dua Lipa", "isCorrect": false },
+      { "id": 4, "optionText": "Bruno Mars", "isCorrect": false }
+    ]
+  },
+  {
+    "id": 11,
+    "question": "Vilken film vann Oscar för bästa film 2026?",
+    "options": [
+      { "id": 2, "optionText": "Sinners", "isCorrect": false },
+      { "id": 3, "optionText": "Marty Supreme", "isCorrect": false },
+      { "id": 1, "optionText": "One Battle After Another", "isCorrect": true },
+      { "id": 4, "optionText": "Hamnet", "isCorrect": false }
+    ]
+  },
+  {
+    "id": 12,
+    "question": "Vem vann priset Album of the Year på Latin Grammy-galan 2026?",
+    "options": [
+      { "id": 1, "optionText": "Rosalía", "isCorrect": true },
+      { "id": 2, "optionText": "Karol G", "isCorrect": false },
+      { "id": 3, "optionText": "Shakira", "isCorrect": false },
+      { "id": 4, "optionText": "Anitta", "isCorrect": false }
+    ]
+  },
+  {
+    "id": 13,
+    "question": "Vilket land vann Eurovision Song Contest 2026?",
+    "options": [
+      { "id": 2, "optionText": "Sverige", "isCorrect": false },
+      { "id": 3, "optionText": "Finland", "isCorrect": false },
+      { "id": 4, "optionText": "Italien", "isCorrect": false },
+      { "id": 1, "optionText": "Bulgarien", "isCorrect": true }
+    ]
+  },
+  {
+    "id": 14,
+    "question": "Vad hette DARA:s vinnarlåt i Eurovision?",
+    "options": [
+      { "id": 2, "optionText": "My System", "isCorrect": false },
+      { "id": 1, "optionText": "Bangaranga", "isCorrect": true },
+      { "id": 3, "optionText": "Eclipse", "isCorrect": false },
+      { "id": 4, "optionText": "Firelight", "isCorrect": false }
+    ]
+  },
+  {
+    "id": 15,
+    "question": "I vilken stad hölls Eurovision Song Contest 2026?",
+    "options": [
+      { "id": 1, "optionText": "Wien", "isCorrect": true },
+      { "id": 2, "optionText": "Stockholm", "isCorrect": false },
+      { "id": 3, "optionText": "Prag", "isCorrect": false },
+      { "id": 4, "optionText": "Budapest", "isCorrect": false }
+    ]
+  },
+  {
+    "id": 16,
+    "question": "Vilken låt framförde Felicia för Sverige i Eurovision?",
+    "options": [
+      { "id": 2, "optionText": "Bangaranga", "isCorrect": false },
+      { "id": 3, "optionText": "Euphoria", "isCorrect": false },
+      { "id": 1, "optionText": "My System", "isCorrect": true },
+      { "id": 4, "optionText": "Tattoo", "isCorrect": false }
+    ]
+  },
+  {
+    "id": 17,
+    "question": "Vilken sport gjorde OS-debut under vinter-OS 2026?",
+    "options": [
+      { "id": 2, "optionText": "Klättring", "isCorrect": false },
+      { "id": 1, "optionText": "Skidalpinism", "isCorrect": true },
+      { "id": 3, "optionText": "Padel", "isCorrect": false },
+      { "id": 4, "optionText": "Kitesurfing", "isCorrect": false }
+    ]
+  },
+  {
+    "id": 18,
+    "question": "Hur många OS-guld tog skidåkaren Johannes Høsflot Klæbo under vinter-OS 2026?",
+    "options": [
+      { "id": 2, "optionText": "Tre", "isCorrect": false },
+      { "id": 3, "optionText": "Fyra", "isCorrect": false },
+      { "id": 4, "optionText": "Åtta", "isCorrect": false },
+      { "id": 1, "optionText": "Sex", "isCorrect": true }
+    ]
+  },
+  {
+    "id": 19,
+    "question": "Vilket land vann herrarnas fotbolls-VM 2026?",
+    "options": [
+      { "id": 1, "optionText": "Spanien", "isCorrect": true },
+      { "id": 2, "optionText": "Argentina", "isCorrect": false },
+      { "id": 3, "optionText": "Frankrike", "isCorrect": false },
+      { "id": 4, "optionText": "Brasilien", "isCorrect": false }
+    ]
+  }
+]

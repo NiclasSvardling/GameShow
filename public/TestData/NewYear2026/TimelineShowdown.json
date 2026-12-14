@@ -1,0 +1,57 @@
+[
+  {
+    "id": "technology",
+    "category": "TECH MILESTONES",
+    "title": "Put these breakthroughs in order",
+    "events": [
+      { "id": "web", "description": "The World Wide Web becomes publicly available", "year": 1991 },
+      { "id": "iphone", "description": "The first iPhone is released", "year": 2007 },
+      { "id": "email", "description": "The first network email is sent", "year": 1971 },
+      { "id": "google", "description": "Google is founded", "year": 1998 }
+    ]
+  },
+  {
+    "id": "space",
+    "category": "SPACE EXPLORATION",
+    "title": "Order these journeys beyond Earth",
+    "events": [
+      { "id": "voyager", "description": "Voyager 1 launches", "year": 1977 },
+      { "id": "iss", "description": "The first module of the International Space Station launches", "year": 1998 },
+      { "id": "moon", "description": "Apollo 11 lands the first humans on the Moon", "year": 1969 },
+      { "id": "gagarin", "description": "Yuri Gagarin becomes the first human in space", "year": 1961 }
+    ]
+  },
+  {
+    "id": "movies",
+    "category": "MOVIE MOMENTS",
+    "title": "When did these films arrive?",
+    "events": [
+      { "id": "frozen", "description": "Frozen premieres in theaters", "year": 2013 },
+      { "id": "star-wars", "description": "The first Star Wars film is released", "year": 1977 },
+      { "id": "toy-story", "description": "Toy Story becomes the first fully computer-animated feature film", "year": 1995 },
+      { "id": "harry-potter", "description": "Harry Potter and the Philosopher's Stone film is released", "year": 2001 }
+    ]
+  },
+  {
+    "id": "2026-pop-culture",
+    "category": "2026: POP CULTURE",
+    "title": "Put this year's big live events in order",
+    "events": [
+      { "id": "oscars-2026", "description": "One Battle After Another wins Best Picture at the 98th Academy Awards", "year": 2026, "date": "2026-03-15" },
+      { "id": "grammys-2026", "description": "The 68th Grammy Awards take place", "year": 2026, "date": "2026-02-01" },
+      { "id": "super-bowl-2026", "description": "Bad Bunny headlines the Super Bowl LX halftime show", "year": 2026, "date": "2026-02-08" },
+      { "id": "winter-opening-2026", "description": "The Milano Cortina Winter Olympics open", "year": 2026, "date": "2026-02-06" }
+    ]
+  },
+  {
+    "id": "2026-world-stage",
+    "category": "2026: THE WORLD STAGE",
+    "title": "From the Winter Games to the World Cup final",
+    "events": [
+      { "id": "world-cup-final-2026", "description": "Spain defeats Argentina to win the FIFA World Cup", "year": 2026, "date": "2026-07-19" },
+      { "id": "eurovision-2026", "description": "Bulgaria wins Eurovision with DARA's \"Bangaranga\"", "year": 2026, "date": "2026-05-16" },
+      { "id": "world-cup-opening-2026", "description": "The 2026 FIFA World Cup kicks off", "year": 2026, "date": "2026-06-11" },
+      { "id": "winter-closing-2026", "description": "The Milano Cortina Winter Olympics close", "year": 2026, "date": "2026-02-22" }
+    ]
+  }
+]

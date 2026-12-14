@@ -27,13 +27,19 @@ import {
   MysteryImageGameState,
 } from '../Model/MysteryImageModel'
 import { TimelineShowdownState } from '../Model/TimelineShowdownModel'
+import { RealOrFakeGameState } from '../Model/RealOrFakeHeadlineModel'
+import { PoetryOrNoetryGameState } from '../Model/PoetryOrNoetryModel'
 import { MysteryImageReveal } from './Games/MysteryImageReveal'
 import { TimelineShowdown } from './Games/TimelineShowdown'
+import { RealOrFakeHeadlines } from './Games/RealOrFakeHeadlines'
+import { PoetryOrNoetry } from './Games/PoetryOrNoetry'
 import { Dropdown, optionProps } from './Shared/Dropdown'
 import {
   fetchJeopardy,
   fetchMysteryImageGame,
   fetchNameGame,
+  fetchPoetryOrNoetry,
+  fetchRealOrFakeHeadlines,
   fetchSurveyGame,
   fetchTimelineShowdown,
   fetchTranslateGame,
@@ -71,6 +77,13 @@ export const GameShowController: React.FC = () => {
   const [timelineShowdown, setTimelineShowdown] = useLocalStorage<
     TimelineShowdownState | undefined
   >('TimelineShowdown', undefined)
+  const [realOrFakeGame, setRealOrFakeGame] = useLocalStorage<
+    RealOrFakeGameState | undefined
+  >('RealOrFakeHeadlines', undefined)
+  const [poetryGame, setPoetryGame] = useLocalStorage<PoetryOrNoetryGameState | undefined>(
+    'PoetryOrNoetry',
+    undefined,
+  )
 
   useEffect(() => {
     if (!mysteryImageGame || mysteryImageGame.version === MYSTERY_IMAGE_GAME_VERSION) return
@@ -125,6 +138,7 @@ export const GameShowController: React.FC = () => {
     const data = await fetchNameGame()
     const temp: NameGameModel = new NameGameModel(data)
     setTimelineShowdown(undefined)
+    setRealOrFakeGame(undefined)
     setNameGameField(temp)
     setCurrentQuestion(undefined)
     setTranslateSong(undefined)
@@ -132,12 +146,14 @@ export const GameShowController: React.FC = () => {
     setJeopardyGame(undefined)
     setMysteryImageGame(undefined)
     localStorage.setItem('GameType', '0')
+    setPoetryGame(undefined)
 
     setAudioPlay({ audio: '/GameShow/Transition.mp3', play: true, seed: Math.random() })
   }
 
   const toStartpage = () => {
     setTimelineShowdown(undefined)
+    setRealOrFakeGame(undefined)
     setNameGameField(undefined)
     setCurrentQuestion(undefined)
     setTranslateSong(undefined)
@@ -145,6 +161,7 @@ export const GameShowController: React.FC = () => {
     setJeopardyGame(undefined)
     setMysteryImageGame(undefined)
     localStorage.setItem('GameType', '-1')
+    setPoetryGame(undefined)
   }
 
   const startTriviaGame = async () => {
@@ -161,6 +178,7 @@ export const GameShowController: React.FC = () => {
       } as TriviaQuestionModel
     })
     setTimelineShowdown(undefined)
+    setRealOrFakeGame(undefined)
     setCurrentQuestion({ isTransition: false, triviaQuestions: temp })
     setNameGameField(undefined)
     setTranslateSong(undefined)
@@ -169,6 +187,7 @@ export const GameShowController: React.FC = () => {
     setMysteryImageGame(undefined)
 
     localStorage.setItem('GameType', '1')
+    setPoetryGame(undefined)
     setAudioPlay({ audio: '/GameShow/Transition.mp3', play: true, seed: Math.random() })
   }
 
@@ -178,6 +197,7 @@ export const GameShowController: React.FC = () => {
     const temp = translate.map(m => new TranslateSongModel(m))
 
     setTimelineShowdown(undefined)
+    setRealOrFakeGame(undefined)
     setTranslateSong(temp)
     setNameGameField(undefined)
     setCurrentQuestion(undefined)
@@ -185,6 +205,7 @@ export const GameShowController: React.FC = () => {
     setJeopardyGame(undefined)
     setMysteryImageGame(undefined)
     localStorage.setItem('GameType', '2')
+    setPoetryGame(undefined)
     setAudioPlay({ audio: '/GameShow/Transition.mp3', play: true, seed: Math.random() })
   }
   const startSurveyGuessGame = async () => {
@@ -193,6 +214,7 @@ export const GameShowController: React.FC = () => {
     console.log(survey)
     const temp = new SurveryGuessModel(survey)
     setTimelineShowdown(undefined)
+    setRealOrFakeGame(undefined)
     setTranslateSong(undefined)
     setNameGameField(undefined)
     setCurrentQuestion(undefined)
@@ -202,6 +224,7 @@ export const GameShowController: React.FC = () => {
     setSurveyGuess(temp)
 
     localStorage.setItem('GameType', '3')
+    setPoetryGame(undefined)
     setAudioPlay({ audio: '/GameShow/Transition.mp3', play: true, seed: Math.random() })
   }
   const startJeopardyGame = async () => {
@@ -209,6 +232,7 @@ export const GameShowController: React.FC = () => {
     const jeopardy = await fetchJeopardy()
     const temp = jeopardy.map(j => new JeopardyGameModel(j))
     setTimelineShowdown(undefined)
+    setRealOrFakeGame(undefined)
     setJeopardyGame(temp)
     setTranslateSong(undefined)
     setNameGameField(undefined)
@@ -216,12 +240,14 @@ export const GameShowController: React.FC = () => {
     setSurveyGuess(undefined)
     setMysteryImageGame(undefined)
     localStorage.setItem('GameType', '4')
+    setPoetryGame(undefined)
     setAudioPlay({ audio: '/GameShow/Transition.mp3', play: true, seed: Math.random() })
   }
 
   const startMysteryImageGame = async () => {
     const rounds = await fetchMysteryImageGame()
     setTimelineShowdown(undefined)
+    setRealOrFakeGame(undefined)
     setMysteryImageGame({
       version: MYSTERY_IMAGE_GAME_VERSION,
       rounds,
@@ -235,6 +261,7 @@ export const GameShowController: React.FC = () => {
     setSurveyGuess(undefined)
     setJeopardyGame(undefined)
     localStorage.setItem('GameType', '5')
+    setPoetryGame(undefined)
     setAudioPlay({ audio: '/GameShow/Transition.mp3', play: true, seed: Math.random() })
   }
 
@@ -245,6 +272,7 @@ export const GameShowController: React.FC = () => {
       currentRoundIndex: 0,
       revealedCount: 0,
     })
+    setRealOrFakeGame(undefined)
     setNameGameField(undefined)
     setCurrentQuestion(undefined)
     setTranslateSong(undefined)
@@ -252,6 +280,58 @@ export const GameShowController: React.FC = () => {
     setJeopardyGame(undefined)
     setMysteryImageGame(undefined)
     localStorage.setItem('GameType', '7')
+    setPoetryGame(undefined)
+    setAudioPlay({ audio: '/GameShow/Transition.mp3', play: true, seed: Math.random() })
+  }
+
+  const startRealOrFakeGame = async () => {
+    const headlines = await fetchRealOrFakeHeadlines()
+    setRealOrFakeGame({
+      headlines,
+      currentIndex: 0,
+      answerRevealed: false,
+    })
+    setTimelineShowdown(undefined)
+    setNameGameField(undefined)
+    setCurrentQuestion(undefined)
+    setTranslateSong(undefined)
+    setSurveyGuess(undefined)
+    setJeopardyGame(undefined)
+    setMysteryImageGame(undefined)
+    localStorage.setItem('GameType', '8')
+    setPoetryGame(undefined)
+  }
+
+  const startPoetryOrNoetry = async () => {
+    const rounds = await fetchPoetryOrNoetry()
+    const shuffledRounds = rounds.map(round => {
+      const poems = [...round.poems]
+      for (let index = poems.length - 1; index > 0; index--) {
+        const randomIndex = Math.floor(Math.random() * (index + 1))
+        const poem = poems[index]
+        poems[index] = poems[randomIndex]
+        poems[randomIndex] = poem
+      }
+
+      return { ...round, poems }
+    })
+
+    setPoetryGame({
+      rounds: shuffledRounds,
+      currentRoundIndex: 0,
+      stage: 'intro',
+      currentPoemIndex: 0,
+      revealedPoemIdsByRound: shuffledRounds.map(() => []),
+    })
+    setTimelineShowdown(undefined)
+    setRealOrFakeGame(undefined)
+    setNameGameField(undefined)
+    setCurrentQuestion(undefined)
+    setTranslateSong(undefined)
+    setSurveyGuess(undefined)
+    setJeopardyGame(undefined)
+    setMysteryImageGame(undefined)
+    localStorage.setItem('GameType', '9')
     setAudioPlay({ audio: '/GameShow/Transition.mp3', play: true, seed: Math.random() })
   }
 
@@ -448,6 +528,16 @@ export const GameShowController: React.FC = () => {
               Text='Timeline Showdown'
               className='min-h-10 w-full px-2 py-2 text-xs sm:text-sm'
               onClick={startTimelineShowdown}
+            />
+            <NiButton
+              Text='Real or Fake'
+              className='min-h-10 w-full px-2 py-2 text-xs sm:text-sm'
+              onClick={startRealOrFakeGame}
+            />
+            <NiButton
+              Text='Poetry or No-etry'
+              className='min-h-10 w-full px-2 py-2 text-xs sm:text-sm'
+              onClick={startPoetryOrNoetry}
             />
           </nav>
 
@@ -656,6 +746,22 @@ export const GameShowController: React.FC = () => {
                 Active round // Timeline Showdown
               </div>
               <TimelineShowdown isController />
+            </section>
+          )}
+          {realOrFakeGame && (
+            <section className='rounded-2xl border border-fuchsia-300/20 bg-slate-950/70 p-5'>
+              <div className='mb-4 text-[10px] font-black uppercase tracking-[0.25em] text-fuchsia-300'>
+                Active round // Real or Fake
+              </div>
+              <RealOrFakeHeadlines isController />
+            </section>
+          )}
+          {poetryGame && (
+            <section className='rounded-2xl border border-fuchsia-300/20 bg-slate-950/70 p-5'>
+              <div className='mb-4 text-[10px] font-black uppercase tracking-[0.25em] text-fuchsia-300'>
+                Active round // Poetry or No-etry
+              </div>
+              <PoetryOrNoetry isController />
             </section>
           )}
         </div>
