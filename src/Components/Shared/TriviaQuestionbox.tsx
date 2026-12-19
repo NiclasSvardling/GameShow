@@ -40,7 +40,7 @@ export const TriviaQuestionBox: React.FC<TriviaQuestionBoxProps> = ({ isControll
 
       return () => clearTimeout(timer)
     }
-  }, [questions?.isTransition])
+  }, [questions?.isTransition, setQuestions])
 
   const slideOutRight = {
     animation: 'slideOutRight 0.5s forwards',

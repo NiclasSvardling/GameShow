@@ -1,12 +1,4 @@
 import { useEffect, useState } from 'react'
-import {
-  GameNameModel,
-  useLazyGetGetNameGameQuery,
-  useLazyGetGetTriviaQuery,
-  useLazyGetJeopardyGameQuery,
-  useLazyGetSurveyGuessQuery,
-  useLazyGetTranslateQuizQuery,
-} from '../generatedApi'
 import { NameGameBox } from './Shared/NameGameBox'
 import { NameGameItemReveal, NameGameModel } from '../Model/NameGameModel'
 import { NiButton } from './Shared/NiButton'
@@ -49,13 +41,8 @@ import {
 export const GameShowController: React.FC = () => {
   const possibleColors = ['bg-[#1cb8ef]', 'bg-[#f1c968]', 'bg-[#82cb80]', 'bg-[#e45861]']
 
-  const [fetchGame, { data, isFetching }] = useLazyGetGetNameGameQuery()
-  const [fetchGameTrivia, dataTrivia] = useLazyGetGetTriviaQuery()
-  const [fetchTranslateSong, dataTranslateSong] = useLazyGetTranslateQuizQuery()
-  const [fetchSurveyGuess, dataSurveyGuess] = useLazyGetSurveyGuessQuery()
-  const [fetchJeopardyData, dataJeopardy] = useLazyGetJeopardyGameQuery()
-
   const [emergencyAdd, setEmergencyAdd] = useState<string>('')
+  const [nameGameSearch, setNameGameSearch] = useState('')
 
   const [timeForCountDown, setTimeForCountDown] = useState(0)
   const [, setCountdownEndsAt] = useLocalStorage<number | undefined>(
@@ -137,6 +124,7 @@ export const GameShowController: React.FC = () => {
     //fetchGame()
     const data = await fetchNameGame()
     const temp: NameGameModel = new NameGameModel(data)
+    setNameGameSearch('')
     setTimelineShowdown(undefined)
     setRealOrFakeGame(undefined)
     setNameGameField(temp)
@@ -335,80 +323,23 @@ export const GameShowController: React.FC = () => {
     setAudioPlay({ audio: '/GameShow/Transition.mp3', play: true, seed: Math.random() })
   }
 
-  useEffect(() => {
-    if (data) {
-      const temp: NameGameModel = new NameGameModel(data as GameNameModel)
-      setNameGameField(temp)
-      setCurrentQuestion(undefined)
-      setTranslateSong(undefined)
-      setSurveyGuess(undefined)
-      setJeopardyGame(undefined)
-    }
-  }, [data, isFetching])
-
-  // useEffect(() => {
-  //   if (dataTrivia.data) {
-  //     const temp = { ...dataTrivia.data?.at(0), showOptions: false }
-  //     setCurrentQuestion(temp)
-  //     setNameGameField(undefined)
-  //     setTranslateSong(undefined)
-  //     setSurveyGuess(undefined)
-  //     setJeopardyGame(undefined)
-  //   }
-  // }, [dataTrivia, dataTrivia.data, dataTrivia.isFetching])
-
-  useEffect(() => {
-    if (dataTranslateSong.data) {
-      const temp = dataTranslateSong.data.map(m => new TranslateSongModel(m))
-
-      setTranslateSong(temp)
-      setNameGameField(undefined)
-      setCurrentQuestion(undefined)
-      setSurveyGuess(undefined)
-      setJeopardyGame(undefined)
-    }
-  }, [dataTranslateSong.data, dataTranslateSong.isFetching])
-
-  useEffect(() => {
-    if (dataSurveyGuess.data) {
-      const temp = new SurveryGuessModel(dataSurveyGuess.data)
-      setTranslateSong(undefined)
-      setNameGameField(undefined)
-      setCurrentQuestion(undefined)
-      setJeopardyGame(undefined)
-
-      setSurveyGuess(temp)
-    }
-  }, [dataSurveyGuess.data, dataSurveyGuess.isFetching])
-
-  useEffect(() => {
-    if (dataJeopardy.data) {
-      const temp = dataJeopardy.data.map(j => new JeopardyGameModel(j))
-      setJeopardyGame(temp)
-      setTranslateSong(undefined)
-      setNameGameField(undefined)
-      setCurrentQuestion(undefined)
-      setSurveyGuess(undefined)
-    }
-  }, [dataJeopardy.data, dataJeopardy.isFetching])
-
   const revealItem = (nameGame: NameGameItemReveal) => {
-    if (nameGameField?.NameGame) {
-      setNameGameField(_ => {
-        return {
-          ...nameGameField,
-          NameGame: nameGameField.NameGame.map(n => {
-            if (n.id === nameGame.id) {
-              return {
-                ...n,
-                revealed: !n.revealed,
-              }
+    setNameGameField(prev => {
+      if (!prev?.NameGame) return prev
+
+      return {
+        ...prev,
+        NameGame: prev.NameGame.map(n => {
+          if (n.id === nameGame.id) {
+            return {
+              ...n,
+              revealed: !n.revealed,
             }
-            return n
-          }),
-        }
-      })
-    }
+          }
+          return n
+        }),
+      }
+    })
   }
   const addTeam = (team: string | undefined) => {
     if (!team) {
@@ -462,8 +393,14 @@ export const GameShowController: React.FC = () => {
     setGameType(returnGameType)
   }
 
+  const nameGameSearchTerm = nameGameSearch.trim().toLocaleLowerCase()
+  const filteredNameGameItems =
+    nameGameField?.NameGame.filter(item =>
+      item.title.toLocaleLowerCase().includes(nameGameSearchTerm),
+    ) ?? []
+
   return (
-    <main className='mx-auto flex w-full max-w-[1600px] flex-col gap-3 px-3 pb-40 pt-24 text-white'>
+    <main className='mx-auto flex w-full max-w-[2400px] flex-col gap-3 px-3 pb-40 pt-24 text-white'>
       <header className='relative z-40 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan-300/20 bg-slate-950/80 px-4 py-2 shadow-[0_0_24px_rgba(34,211,238,.06)]'>
         <div className='flex items-center gap-3'>
           <div className='text-xs font-black uppercase tracking-[0.22em] text-cyan-300'>
@@ -647,20 +584,28 @@ export const GameShowController: React.FC = () => {
 
         <div className='flex min-w-0 flex-col gap-3'>
           {nameGameField && nameGameField.NameGame.length > 0 && (
-            <section className='rounded-2xl border border-fuchsia-300/20 bg-slate-950/75 p-5'>
+            <section className='min-w-0 rounded-2xl border border-fuchsia-300/20 bg-slate-950/75 p-5'>
               <div className='mb-4 flex flex-wrap items-end gap-3'>
                 <div className='mr-auto'>
                   <div className='text-[10px] font-black uppercase tracking-[0.25em] text-fuchsia-300'>
                     Name Game
                   </div>
-                  <h2 className='mt-1 text-xl font-bold'>Emergency add</h2>
+                  <h2 className='mt-1 text-xl font-bold'>Find or add an item</h2>
                 </div>
+                <input
+                  value={nameGameSearch}
+                  onChange={event => setNameGameSearch(event.target.value)}
+                  aria-label='Search Name Game items'
+                  placeholder='Search guessed item...'
+                  className='min-w-0 flex-1 rounded-lg border border-cyan-300/25 bg-slate-900 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-cyan-300'
+                  type='search'
+                />
                 <input
                   value={emergencyAdd}
                   onChange={change => setEmergencyAdd(change.target.value)}
                   aria-label='Emergency Name Game item'
                   placeholder='Add an item'
-                  className='min-w-0 rounded-lg border border-fuchsia-300/25 bg-slate-900 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-fuchsia-300'
+                  className='min-w-0 flex-1 rounded-lg border border-fuchsia-300/25 bg-slate-900 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-fuchsia-300'
                   type='text'
                 />
                 <NiButton
@@ -684,15 +629,29 @@ export const GameShowController: React.FC = () => {
               </div>
               <div
                 style={{
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(min(200px, 100%), 1fr))',
                 }}
-                className='grid gap-4'>
-                {nameGameField.NameGame.map((item, index) => (
-                  <div onClick={() => revealItem(item)} className='cursor-pointer' key={index}>
-                    <NameGameBox item={item} hidden={false} controllerView />
-                  </div>
-                ))}
+                className='gameshow-scrollbar grid max-h-[60vh] min-w-0 max-w-full gap-4 overflow-x-hidden overflow-y-auto overscroll-contain pr-2'>
+                {filteredNameGameItems.length > 0 ? (
+                  filteredNameGameItems.map(item => (
+                    <div
+                      onClick={() => revealItem(item)}
+                      className='cursor-pointer'
+                      key={item.id}>
+                      <NameGameBox item={item} hidden={false} controllerView />
+                    </div>
+                  ))
+                ) : (
+                  <p className='col-span-full rounded-xl border border-dashed border-slate-600/70 p-4 text-center text-sm text-slate-400'>
+                    No items match “{nameGameSearch.trim()}”.
+                  </p>
+                )}
               </div>
+              <p aria-live='polite' className='mt-2 text-right text-xs text-slate-400'>
+                {nameGameSearchTerm
+                  ? `${filteredNameGameItems.length} match${filteredNameGameItems.length === 1 ? '' : 'es'}`
+                  : `${nameGameField.NameGame.length} items`}
+              </p>
             </section>
           )}
 

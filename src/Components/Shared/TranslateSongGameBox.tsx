@@ -16,7 +16,7 @@ export const TranslateSongGameBox: React.FC<TranslateSongGameBoxProps> = ({ cont
   const [internalState, setInternalState] = useState<TranslateSongModel | undefined>(
     state?.find(t => t.isCurrent),
   )
-  const [tts, setTts] = useLocalStorage<string | undefined>('TextToSpeech', undefined)
+  const [, setTts] = useLocalStorage<string | undefined>('TextToSpeech', undefined)
 
   useEffect(() => {
     setInternalState(state?.find(t => t.isCurrent))
@@ -31,9 +31,7 @@ export const TranslateSongGameBox: React.FC<TranslateSongGameBoxProps> = ({ cont
         return p
       })
     })
-  }, [internalState])
-
-  useEffect(() => {}, [internalState?.lyrics])
+  }, [internalState, setState])
 
   const switchCurrent = (nextOrPrev: boolean) => {
     const nextId = nextOrPrev ? (internalState?.id ?? 0) + 1 : (internalState?.id ?? 0) - 1

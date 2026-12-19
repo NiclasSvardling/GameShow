@@ -63,7 +63,7 @@ const PoemCard: React.FC<{
       aria-label={`Poem ${index + 1}`}
       className={`${
         isController ? 'max-h-[24vh] min-h-28' : 'max-h-[52vh] min-h-40'
-      } poetry-scrollbar flex-1 overflow-y-auto rounded-xl bg-slate-950/70 px-3 py-4 font-serif leading-relaxed text-slate-100 ${
+      } gameshow-scrollbar flex-1 overflow-y-auto rounded-xl bg-slate-950/70 px-3 py-4 font-serif leading-relaxed text-slate-100 ${
         isController ? 'text-sm sm:text-base' : 'text-base md:text-lg'
       } text-left`}>
       <p className='whitespace-pre-line'>{poem.text}</p>
@@ -236,7 +236,7 @@ export const PoetryOrNoetry: React.FC<PoetryOrNoetryProps> = ({ isController }) 
             </div>
             <div
               aria-label={`Round ${roundIndex + 1}, poem ${currentPoemIndex + 1}`}
-              className='poetry-scrollbar flex max-h-[62vh] min-h-[45vh] items-center justify-center overflow-y-auto rounded-2xl border border-fuchsia-300/15 bg-gradient-to-br from-fuchsia-400/[0.08] via-slate-900 to-cyan-400/[0.08] px-6 py-8 text-left font-serif text-xl leading-relaxed text-white md:px-12 md:text-3xl'>
+              className='gameshow-scrollbar flex max-h-[62vh] min-h-[45vh] items-center justify-center overflow-y-auto rounded-2xl border border-fuchsia-300/15 bg-gradient-to-br from-fuchsia-400/[0.08] via-slate-900 to-cyan-400/[0.08] px-6 py-8 text-left font-serif text-xl leading-relaxed text-white md:px-12 md:text-3xl'>
               <p className='w-full whitespace-pre-line'>{currentPoem.text}</p>
             </div>
           </section>
@@ -244,7 +244,7 @@ export const PoetryOrNoetry: React.FC<PoetryOrNoetryProps> = ({ isController }) 
           <div
             className={`grid gap-3 lg:grid-cols-3 ${
               isController
-                ? 'poetry-scrollbar max-h-[60vh] overflow-y-auto overscroll-contain pr-1'
+                ? 'gameshow-scrollbar max-h-[60vh] overflow-y-auto overscroll-contain pr-1'
                 : ''
             }`}>
             {round.poems.map((poem, index) => {

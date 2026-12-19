@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { NameGameItemReveal, NameGameModel } from '../../Model/NameGameModel'
+import { NameGameItemReveal } from '../../Model/NameGameModel'
 
 interface NameGameBox {
   item: NameGameItemReveal
@@ -11,13 +11,13 @@ interface NameGameBox {
 export const NameGameBox: React.FC<NameGameBox> = ({ item, className, controllerView }) => {
   useEffect(() => {
     if (!controllerView && item.revealed) {
-      let audio = new Audio('/GameShow/correct.mp3')
+      const audio = new Audio('/GameShow/correct.mp3')
       audio.play()
     }
-  }, [item.revealed])
+  }, [controllerView, item.revealed])
 
   return (
-    <div style={{ perspective: '1000px' }} className='w-[200px]'>
+    <div style={{ perspective: '1000px' }} className='w-full min-w-0 max-w-[200px]'>
       <div
         id='inner'
         className='rounded relative w-full h-full shadow-md border-4'

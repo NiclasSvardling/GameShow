@@ -45,25 +45,23 @@ export const JeopardyGame: React.FC<JeopardyGameProps> = ({ isController }) => {
   }
 
   useEffect(() => {
+    const positions: { key: string; coord: { left: number; top: number } }[] = []
     jeopardyGame?.forEach((jeop, i) => {
-      jeop.questions.map((q, j) => {
+      jeop.questions.forEach((_, j) => {
         const key = 'jeop' + i.toString() + j.toString()
         const element = document.getElementById(key)
         const rect = element?.getBoundingClientRect()
-        const toAdd = {
+        positions.push({
           key: key,
           coord: {
             top: ((rect?.top ?? 0) + (rect?.bottom ?? 0)) / 2,
             left: ((rect?.left ?? 0) + (rect?.right ?? 0)) / 2,
           },
-        }
-        setBoxPosition(prev => {
-          const filtered = prev.filter(k => k.key !== key)
-          return [...filtered, toAdd]
         })
       })
     })
-  }, [])
+    setBoxPosition(positions)
+  }, [jeopardyGame])
 
   return (
     <>

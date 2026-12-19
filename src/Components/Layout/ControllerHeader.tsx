@@ -4,7 +4,7 @@ import { Outlet } from 'react-router-dom'
 import useLocalStorage from '../../Hooks/localStorageHook'
 
 export const ControllerHeader: React.FC = () => {
-  const [audioPlay, setAudioPlay] = useLocalStorage<
+  const [, setAudioPlay] = useLocalStorage<
     { audio: string; play: boolean; seed?: number } | undefined
   >('audioPlay', undefined)
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Outlet, useNavigate } from 'react-router-dom'
 import { TeamsFooter } from '../Shared/TeamsFooter'
 import useLocalStorage from '../../Hooks/localStorageHook'
@@ -7,7 +7,7 @@ export const GamePageNavigator: React.FC = () => {
   const navigate = useNavigate()
   const [gameType] = useLocalStorage<string>('GameType', '')
 
-  const [currentPlaying, setCurrentPlaying] = useState<HTMLAudioElement | undefined>(undefined)
+  const currentPlaying = useRef<HTMLAudioElement | undefined>(undefined)
   useEffect(() => {
     if (gameType !== undefined) {
       switch (gameType.toString()) {
@@ -62,25 +62,21 @@ export const GamePageNavigator: React.FC = () => {
       synth.speak(u)
       setTts(undefined)
     }
-  }, [tts])
+  }, [setTts, tts])
 
   useEffect(() => {
     console.log(audioPlay)
     if (audioPlay !== undefined) {
-      let audio = new Audio(audioPlay.audio)
+      const audio = new Audio(audioPlay.audio)
       if (audioPlay.play) {
-        if (currentPlaying) {
-          currentPlaying?.pause()
-        }
+        currentPlaying.current?.pause()
         audio.play()
-        setCurrentPlaying(audio)
-      } else {
-        if (currentPlaying) {
-          currentPlaying?.pause()
-        }
+        currentPlaying.current = audio
+      } else if (currentPlaying.current) {
+        currentPlaying.current.pause()
       }
     }
-  }, [audioPlay, audioPlay?.play])
+  }, [audioPlay])
 
   useEffect(() => {
     const handleKeyPress = (event: KeyboardEvent) => {

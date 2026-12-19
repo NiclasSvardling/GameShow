@@ -6,7 +6,7 @@ import { PoetryOrNoetryRound } from "./Model/PoetryOrNoetryModel";
 
 
 export const fetchNameGame = async (): Promise<GameNameModel> => {
-    const response = await fetch(`${window.location.origin}/GameShow/TestData/JuliaColleagueNameGame.json`);
+    const response = await fetch(`${window.location.origin}/GameShow/TestData/NameGameSwedishAuthorities.json`);
     if (!response.ok) {
         throw new Error('Network response was not ok');
     }
