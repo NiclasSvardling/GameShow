@@ -8,6 +8,7 @@ export const GamePageNavigator: React.FC = () => {
   const [gameType] = useLocalStorage<string>('GameType', '')
 
   const currentPlaying = useRef<HTMLAudioElement | undefined>(undefined)
+  const currentPlayingCommand = useRef<{ audio: string; seed?: number } | undefined>(undefined)
   useEffect(() => {
     if (gameType !== undefined) {
       switch (gameType.toString()) {
@@ -48,10 +49,9 @@ export const GamePageNavigator: React.FC = () => {
     }
   }, [gameType, navigate])
 
-  const [audioPlay] = useLocalStorage<{ audio: string; play: boolean; seed?: number } | undefined>(
-    'audioPlay',
-    undefined,
-  )
+  const [audioPlay] = useLocalStorage<
+    { audio: string; play: boolean; seed?: number; loop?: boolean } | undefined
+  >('audioPlay', undefined)
   const [tts, setTts] = useLocalStorage<string | undefined>('TextToSpeech', undefined)
 
   useEffect(() => {
@@ -66,16 +66,32 @@ export const GamePageNavigator: React.FC = () => {
 
   useEffect(() => {
     console.log(audioPlay)
-    if (audioPlay !== undefined) {
-      const audio = new Audio(audioPlay.audio)
-      if (audioPlay.play) {
-        currentPlaying.current?.pause()
-        audio.play()
-        currentPlaying.current = audio
-      } else if (currentPlaying.current) {
-        currentPlaying.current.pause()
-      }
+    if (audioPlay === undefined) return
+
+    const activeAudio = currentPlaying.current
+    if (activeAudio) activeAudio.loop = audioPlay.loop ?? false
+
+    if (!audioPlay.play) {
+      activeAudio?.pause()
+      return
     }
+
+    const samePlayback =
+      activeAudio !== undefined &&
+      audioPlay.seed !== undefined &&
+      currentPlayingCommand.current?.audio === audioPlay.audio &&
+      currentPlayingCommand.current.seed === audioPlay.seed
+
+    if (samePlayback) return
+
+    activeAudio?.pause()
+    const audio = new Audio(audioPlay.audio)
+    audio.loop = audioPlay.loop ?? false
+    void audio.play().catch(error => {
+      console.error('Failed to play audio cue:', error)
+    })
+    currentPlaying.current = audio
+    currentPlayingCommand.current = { audio: audioPlay.audio, seed: audioPlay.seed }
   }, [audioPlay])
 
   useEffect(() => {

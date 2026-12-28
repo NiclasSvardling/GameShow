@@ -9,7 +9,15 @@ export class JeopardyGameModel {
     constructor(m: JeopardyModel) {
         this.id = m.id;
         this.theme = m.theme;
-        this.questions = m.questions? m.questions?.map(s=>{ return {...s, isRevealed: false, isDone: false}}) : []
+        this.questions = m.questions
+            ? m.questions.map(question => ({
+                  ...question,
+                  isRevealed: false,
+                  isDone: false,
+                  readingProgress: 0,
+                  isReadingPaused: false,
+              }))
+            : []
  
     }
 }
@@ -17,5 +25,7 @@ export class JeopardyGameModel {
 export interface JeopardyQuestionModel extends JeopardyQuestion {
     isRevealed:boolean;
     isDone:boolean;
+    readingProgress?: number;
+    isReadingPaused?: boolean;
 
 }

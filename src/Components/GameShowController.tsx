@@ -14,10 +14,7 @@ import { SurveryGuessModel } from '../Model/SurveryGuessModel'
 import { SurveyFieldBox } from './Shared/SurveyFieldBox'
 import { JeopardyGameModel } from '../Model/JeopardyGameModel'
 import { JeopardyGame } from './Games/JeopardyGame'
-import {
-  MYSTERY_IMAGE_GAME_VERSION,
-  MysteryImageGameState,
-} from '../Model/MysteryImageModel'
+import { MYSTERY_IMAGE_GAME_VERSION, MysteryImageGameState } from '../Model/MysteryImageModel'
 import { TimelineShowdownState } from '../Model/TimelineShowdownModel'
 import { RealOrFakeGameState } from '../Model/RealOrFakeHeadlineModel'
 import { PoetryOrNoetryGameState } from '../Model/PoetryOrNoetryModel'
@@ -45,10 +42,7 @@ export const GameShowController: React.FC = () => {
   const [nameGameSearch, setNameGameSearch] = useState('')
 
   const [timeForCountDown, setTimeForCountDown] = useState(0)
-  const [, setCountdownEndsAt] = useLocalStorage<number | undefined>(
-    'CountDownEndsAt',
-    undefined,
-  )
+  const [, setCountdownEndsAt] = useLocalStorage<number | undefined>('CountDownEndsAt', undefined)
   const [nameGameField, setNameGameField] = useLocalStorage<NameGameModel | undefined>(
     'NameGame',
     undefined,
@@ -64,9 +58,10 @@ export const GameShowController: React.FC = () => {
   const [timelineShowdown, setTimelineShowdown] = useLocalStorage<
     TimelineShowdownState | undefined
   >('TimelineShowdown', undefined)
-  const [realOrFakeGame, setRealOrFakeGame] = useLocalStorage<
-    RealOrFakeGameState | undefined
-  >('RealOrFakeHeadlines', undefined)
+  const [realOrFakeGame, setRealOrFakeGame] = useLocalStorage<RealOrFakeGameState | undefined>(
+    'RealOrFakeHeadlines',
+    undefined,
+  )
   const [poetryGame, setPoetryGame] = useLocalStorage<PoetryOrNoetryGameState | undefined>(
     'PoetryOrNoetry',
     undefined,
@@ -115,9 +110,10 @@ export const GameShowController: React.FC = () => {
   const [gameType, setGameType] = useLocalStorage<string | undefined>('GameType', undefined)
 
   const [localAudio, setLocalAudio] = useState<string>('/GameShow/intro.mp3')
+  const [loopAudio, setLoopAudio] = useState(false)
 
   const [audioPlay, setAudioPlay] = useLocalStorage<
-    { audio: string; play: boolean; seed?: number } | undefined
+    { audio: string; play: boolean; seed?: number; loop?: boolean } | undefined
   >('audioPlay', { audio: '/GameShow/intro.mp3', play: false, seed: Math.random() })
 
   const startNameGame = async () => {
@@ -371,9 +367,11 @@ export const GameShowController: React.FC = () => {
 
   const getAudioDropDown = (): optionProps[] => {
     const list: optionProps[] = [
-      { id: '1', value: 'intro' },
-      { id: '2', value: 'tense' },
-      { id: '3', value: 'Transition' },
+      { id: '1', value: 'intro', label: 'Show intro' },
+      { id: '2', value: 'tense', label: 'Suspense bed' },
+      { id: '3', value: 'Transition', label: 'Transition sting' },
+      { id: '4', value: 'MonkeysSpinningMonkeys', label: 'Goofy: Monkeys Spinning Monkeys' },
+      { id: '5', value: 'SneakySnitch', label: 'Sneaky: Sneaky Snitch' },
     ]
     return list
   }
@@ -551,10 +549,12 @@ export const GameShowController: React.FC = () => {
                 <Dropdown
                   className='min-h-10 min-w-28 flex-1 rounded-lg border border-violet-300/30 bg-slate-950 px-3 text-sm text-white outline-none focus:border-violet-300'
                   onChange={event => {
-                    setLocalAudio('/GameShow/' + event.currentTarget.value + '.mp3')
+                    const selectedAudio = '/GameShow/' + event.currentTarget.value + '.mp3'
+                    setLocalAudio(selectedAudio)
                     setAudioPlay({
-                      audio: '/GameShow/' + event.currentTarget.value + '.mp3',
+                      audio: selectedAudio,
                       play: false,
+                      loop: loopAudio,
                     })
                   }}
                   options={getAudioDropDown()}
@@ -564,7 +564,12 @@ export const GameShowController: React.FC = () => {
                   className='px-3 py-2 text-sm'
                   onClick={() => {
                     if (audioPlay) {
-                      setAudioPlay({ audio: localAudio, play: true, seed: Math.random() })
+                      setAudioPlay({
+                        audio: localAudio,
+                        play: true,
+                        seed: Math.random(),
+                        loop: loopAudio,
+                      })
                     }
                   }}
                 />
@@ -573,11 +578,32 @@ export const GameShowController: React.FC = () => {
                   className='border-slate-500/40 px-3 py-2 text-sm text-slate-300 shadow-none'
                   onClick={() => {
                     if (audioPlay) {
-                      setAudioPlay({ audio: localAudio, play: false, seed: Math.random() })
+                      setAudioPlay({
+                        audio: localAudio,
+                        play: false,
+                        seed: Math.random(),
+                        loop: loopAudio,
+                      })
                     }
                   }}
                 />
               </div>
+              <label className='mt-3 inline-flex cursor-pointer items-center gap-2 text-sm text-slate-200'>
+                <input
+                  type='checkbox'
+                  checked={loopAudio}
+                  onChange={event => {
+                    const loop = event.currentTarget.checked
+                    setLoopAudio(loop)
+                    setAudioPlay({
+                      ...(audioPlay ?? { audio: localAudio, play: false }),
+                      loop,
+                    })
+                  }}
+                  className='h-4 w-4 accent-violet-400'
+                />
+                Loop selected cue
+              </label>
             </section>
           </div>
         </aside>
@@ -634,10 +660,7 @@ export const GameShowController: React.FC = () => {
                 className='gameshow-scrollbar grid max-h-[60vh] min-w-0 max-w-full gap-4 overflow-x-hidden overflow-y-auto overscroll-contain pr-2'>
                 {filteredNameGameItems.length > 0 ? (
                   filteredNameGameItems.map(item => (
-                    <div
-                      onClick={() => revealItem(item)}
-                      className='cursor-pointer'
-                      key={item.id}>
+                    <div onClick={() => revealItem(item)} className='cursor-pointer' key={item.id}>
                       <NameGameBox item={item} hidden={false} controllerView />
                     </div>
                   ))

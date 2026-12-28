@@ -1,216 +1,216 @@
 [
   {
     "id": 0,
-    "theme": "Vinter-OS 2026",
+    "theme": "Julia's interests",
     "questions": [
       {
         "id": 0,
-        "question": "Vinter-OS 2026 arrangerades i detta land.",
-        "answer": "Vad är Italien?",
+        "question": "Standing roughly 10 feet tall with blue striped skin and feline ears, this indigenous humanoid species calls Pandora home.",
+        "answer": "What is the Na'vi?",
         "isDailyDouble": false
       },
       {
         "id": 1,
-        "question": "Den alpina orten i namnet Milano-Cortina, känd för sina Dolomiter.",
-        "answer": "Vad är Cortina d'Ampezzo?",
+        "question": "Spoken by Gandalf at the Doors of Durin, Mellon is the Elvish password that translates to this English word.",
+        "answer": "What is Friend?",
         "isDailyDouble": false
       },
       {
         "id": 2,
-        "question": "Denna norske längdskidåkare tog sex guldmedaljer under spelen.",
-        "answer": "Vem är Johannes Høsflot Klæbo?",
+        "question": "Named after an English actress and singer after a 1984 airplane seatmate encounter with a Hermès executive, this handbag routinely costs more than a new car.",
+        "answer": "What is the Birkin?",
         "isDailyDouble": false
       },
       {
         "id": 3,
-        "question": "Sporten med stighudar uppför berget och fartfylld åkning nerför gjorde OS-debut 2026.",
-        "answer": "Vad är skidalpinism?",
+        "question": "Named after the delicate footwear worn by dancers, this popular nail shape tapers inward and ends in a flat, squared-off tip.",
+        "answer": "What is a ballerina?",
         "isDailyDouble": false
       },
       {
         "id": 4,
-        "question": "Tina och Milo var spelen maskotar. Vilket slags djur var de?",
-        "answer": "Vad är hermeliner?",
+        "question": "Both rubies and sapphires are actually color varieties of this mineral, which is the second hardest natural substance on Earth after diamond.",
+        "answer": "What is corundum?",
         "isDailyDouble": false
       }
     ]
   },
   {
     "id": 1,
-    "theme": "Fotbolls-VM 2026",
+    "theme": "2026 FIFA World Cup",
     "questions": [
       {
         "id": 0,
-        "question": "För första gången delades värdskapet mellan tre länder: dessa.",
-        "answer": "Vilka är Kanada, Mexiko och USA?",
+        "question": "For the first time, the host duties were shared by these three countries.",
+        "answer": "Which are Canada, Mexico, and the United States?",
         "isDailyDouble": false
       },
       {
         "id": 1,
-        "question": "Så många lag deltog i det utökade mästerskapet.",
-        "answer": "Hur många är 48?",
+        "question": "This many teams took part in the expanded tournament.",
+        "answer": "What is 48?",
         "isDailyDouble": false
       },
       {
         "id": 2,
-        "question": "Detta land blev först att stå värd för herrarnas fotbolls-VM tre gånger.",
-        "answer": "Vad är Mexiko?",
+        "question": "This country became the first to host the men's World Cup three times.",
+        "answer": "What is Mexico?",
         "isDailyDouble": false
       },
       {
         "id": 3,
-        "question": "Dessa två lag möttes i finalen.",
-        "answer": "Vilka är Spanien och Argentina?",
+        "question": "These two teams met in the final.",
+        "answer": "Which are Spain and Argentina?",
         "isDailyDouble": false
       },
       {
         "id": 4,
-        "question": "Laget som vann finalen med 1–0.",
-        "answer": "Vilket är Spanien?",
+        "question": "This stadium in East Rutherford, New Jersey, hosted the 2026 FIFA World Cup final.",
+        "answer": "What is MetLife Stadium?",
         "isDailyDouble": false
       }
     ]
   },
   {
     "id": 2,
-    "theme": "2026: musik, film & show",
+    "theme": "Finish the Trump quote",
     "questions": [
       {
         "id": 0,
-        "question": "Den här artisten stod för halvtidsshowen på Super Bowl LX.",
-        "answer": "Vem är Bad Bunny?",
+        "question": "\"We're going to win so much, you may even get _____ of _____.\"",
+        "answer": "What is tired of winning?",
         "isDailyDouble": false
       },
       {
         "id": 1,
-        "question": "Detta land vann Eurovision Song Contest 2026.",
-        "answer": "Vilket är Bulgarien?",
+        "question": "\"The concept of global warming was created by and for the _______ \"",
+        "answer": "What are Chinese?",
         "isDailyDouble": false
       },
       {
         "id": 2,
-        "question": "DARA:s vinnarlåt i Eurovision hette så här.",
-        "answer": "Vad är \"Bangaranga\"?",
+        "question": "\"Nobody knew _____ could be so complicated.\"",
+        "answer": "What is health care?",
         "isDailyDouble": false
       },
       {
         "id": 3,
-        "question": "Den här filmen vann Oscar för bästa film vid galan 2026.",
-        "answer": "Vad är \"One Battle After Another\"?",
+        "question": "\"$8 million dollars for making mice ___________\"",
+        "answer": "What is transgender?",
         "isDailyDouble": true
       },
       {
         "id": 4,
-        "question": "Eurovision-finalen 2026 hölls i denna europeiska huvudstad.",
-        "answer": "Vad är Wien?",
+        "question": "\"You know, it doesn't really matter what the media write, as long as you've got a young and beautiful _____ of ___.\"",
+        "answer": "What is piece of ass?",
         "isDailyDouble": false
       }
     ]
   },
   {
     "id": 3,
-    "theme": "Memehistoria",
+    "theme": "Meme history",
     "questions": [
       {
         "id": 0,
-        "question": "Hunden i \"Doge\"-memet är av denna japanska hundras.",
-        "answer": "Vad är shiba inu?",
+        "question": "Finish the classic phrase: \"All your base are _____ .\"",
+        "answer": "What is \"belong to us\"?",
         "isDailyDouble": false
       },
       {
         "id": 1,
-        "question": "Att lura någon att öppna en länk till Rick Astleys \"Never Gonna Give You Up\" kallas så här.",
-        "answer": "Vad är att bli Rickrollad?",
+        "question": "Which TV series is the source of the \"Woman Yelling at a Cat\" meme?",
+        "answer": "What is The Real Housewives of Beverly Hills?",
         "isDailyDouble": false
       },
       {
         "id": 2,
-        "question": "Den här katten spelar keyboard och blev en tidig viral videosuccé.",
-        "answer": "Vad är Keyboard Cat?",
+        "question": "Which actor is known for saying, \"How do you do, fellow kids?\"",
+        "answer": "Who is Steve Buscemi?",
         "isDailyDouble": false
       },
       {
         "id": 3,
-        "question": "I detta meme vänder sig en man om för att titta på någon annan medan hans flickvän stirrar surt.",
-        "answer": "Vad är \"Distracted Boyfriend\"?",
+        "question": "Name the person who became famous for saying \"Damn Daniel\" in a viral video.",
+        "answer": "Who is Josh Holz?",
         "isDailyDouble": false
       },
       {
         "id": 4,
-        "question": "Den här blå katten med en Pop-Tart-kropp lämnar en regnbåge efter sig.",
-        "answer": "Vad är Nyan Cat?",
+        "question": "Which 1941 Looney Tunes short is behind Big Chungus?",
+        "answer": "What is Wabbit Twouble?",
         "isDailyDouble": false
       }
     ]
   },
   {
     "id": 4,
-    "theme": "Djurens märkliga superkrafter",
+    "theme": "The Netherlands",
     "questions": [
       {
         "id": 0,
-        "question": "En bläckfisk har så många hjärtan.",
-        "answer": "Vad är tre?",
+        "question": "Before the British renamed it, New York City’s southern tip was originally known by this name.",
+        "answer": "What is New Amsterdam?",
         "isDailyDouble": false
       },
       {
         "id": 1,
-        "question": "Ämnesgruppen i kräftdjur och alger som bidrar till flamingons rosa fjäderdräkt.",
-        "answer": "Vad är karotenoider?",
+        "question": "This two-word idiom for liquid bravery comes from old English stereotypes about Dutch gin.",
+        "answer": "What is Dutch courage?",
         "isDailyDouble": false
       },
       {
         "id": 2,
-        "question": "Detta australiska pungdjur är känt för sin kubformade spillning.",
-        "answer": "Vad är en wombat?",
+        "question": "In 1696, Dutch explorer Willem de Vlamingh landed here, spotted black swans, and deemed the vast land so useless and barren for trade that the Dutch East India Company never bothered claiming this massive country and leaving it to the British 74 years later.",
+        "answer": "What is Australia?",
         "isDailyDouble": false
       },
       {
         "id": 3,
-        "question": "Denna salamander kan återbilda bland annat förlorade ben.",
-        "answer": "Vad är en axolotl?",
+        "question": "In a cold winter in January 1795, the French captured 14 Dutch warships without firing a shot making it the only time in history ships surrendered to these",
+        "answer": "What are horses (or cavalry)?",
         "isDailyDouble": false
       },
       {
         "id": 4,
-        "question": "Denna fågel kan hovra och flyga baklänges.",
-        "answer": "Vad är en kolibri?",
+        "question": "During a slow stretch in his acting career Tom Holland considered quitting acting doing what instead",
+        "answer": "What is carpentry?",
         "isDailyDouble": false
       }
     ]
   },
   {
     "id": 5,
-    "theme": "Oväntat i köket",
+    "theme": "Gotta Go Fast",
     "questions": [
       {
         "id": 0,
-        "question": "Den gröna frukten som mosas till guacamole.",
-        "answer": "Vad är avokado?",
+        "question": "In 2 Fast 2 Furious and Tokyo Drift, racers hit a button to inject this chemical gas to give their cars a temporary boost of speed",
+        "answer": "What is nitrous oxide?",
         "isDailyDouble": false
       },
       {
         "id": 1,
-        "question": "Surkål får sin syrliga smak när denna grönsak fermenteras.",
-        "answer": "Vad är vitkål?",
+        "question": "The full name of this evil hedgehog fighting doctor.",
+        "answer": "Who is Dr. Ivo Robotnik?",
         "isDailyDouble": false
       },
       {
         "id": 2,
-        "question": "Pastasorten vars namn betyder \"fjärilar\" och ofta ser ut som små rosetter.",
-        "answer": "Vad är farfalle?",
-        "isDailyDouble": false
+        "question": "In Back to the Future, Doc Brown insists that his DeLorean time machine has to hit this exact speed on the speedometer before its flux capacitor triggers time travel.",
+        "answer": "What is 88 mph (141,622 km/h)?",
+        "isDailyDouble": true
       },
       {
         "id": 3,
-        "question": "Det japanska ordet för den mustiga \"femte smaken\", vid sidan av sött, surt, salt och beskt.",
-        "answer": "Vad är umami?",
+        "question": "At the 2009 World Championships in Berlin, Jamaican sprinter Usain Bolt shattered the men’s 100-meter world record with this time",
+        "answer": "What is 9.58 seconds?",
         "isDailyDouble": false
       },
       {
         "id": 4,
-        "question": "Den här svenska bullen gömmer ofta mandelmassa under locket och serveras med grädde.",
-        "answer": "Vad är en semla?",
+        "question": "A measurment of speed named after an Austrian physicist",
+        "answer": "What is Mach (Mach number)?",
         "isDailyDouble": false
       }
     ]

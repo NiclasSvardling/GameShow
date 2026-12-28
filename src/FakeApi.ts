@@ -25,7 +25,7 @@ export const fetchJeopardy = async (): Promise<JeopardyModel[]> => {
 };
 
 export const fetchTranslateGame= async (): Promise<TranslateSongQuizModel[]> => {
-    const response = await fetch(`${window.location.origin}/GameShow/TestData/mohippaTranslate.json`);
+    const response = await fetch(`${window.location.origin}/GameShow/TestData/NewYear2026/TranslateSongData.json`);
     if (!response.ok) {
         throw new Error('Network response was not ok');
     }
