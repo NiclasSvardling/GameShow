@@ -97,7 +97,7 @@
         "id": 3,
         "question": "\"$8 million dollars for making mice ___________\"",
         "answer": "What is transgender?",
-        "isDailyDouble": true
+        "isDailyDouble": false
       },
       {
         "id": 4,
@@ -199,7 +199,7 @@
         "id": 2,
         "question": "In Back to the Future, Doc Brown insists that his DeLorean time machine has to hit this exact speed on the speedometer before its flux capacitor triggers time travel.",
         "answer": "What is 88 mph (141,622 km/h)?",
-        "isDailyDouble": true
+        "isDailyDouble": false
       },
       {
         "id": 3,
