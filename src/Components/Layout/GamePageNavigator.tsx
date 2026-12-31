@@ -57,6 +57,7 @@ export const GamePageNavigator: React.FC = () => {
   useEffect(() => {
     if (tts) {
       const u = new SpeechSynthesisUtterance(tts)
+      u.lang = 'en-US'
       const synth = window.speechSynthesis
       window.speechSynthesis.cancel()
       synth.speak(u)

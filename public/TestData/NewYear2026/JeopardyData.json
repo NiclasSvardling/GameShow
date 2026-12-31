@@ -155,14 +155,14 @@
       },
       {
         "id": 1,
-        "question": "This two-word idiom for liquid bravery comes from old English stereotypes about Dutch gin.",
-        "answer": "What is Dutch courage?",
+        "question": "This fiery, lava-filled dimension is home to Ghasts, Blazes, and Piglins.",
+        "answer": "What is the Nether?",
         "isDailyDouble": false
       },
       {
         "id": 2,
-        "question": "In 1696, Dutch explorer Willem de Vlamingh landed here, spotted black swans, and deemed the vast land so useless and barren for trade that the Dutch East India Company never bothered claiming this massive country and leaving it to the British 74 years later.",
-        "answer": "What is Australia?",
+        "question": "Found at a 43,000-year-old Neanderthal site in Slovenia and carved from the femur of a juvenile cave bear, this artifact is widely regarded as the oldest known example of this musical instrument.",
+        "answer": "What is a flute?",
         "isDailyDouble": false
       },
       {
@@ -191,7 +191,7 @@
       },
       {
         "id": 1,
-        "question": "The full name of this evil hedgehog fighting doctor.",
+        "question": "The full name of this evil egg-shaped hedgehog fighting doctor.",
         "answer": "Who is Dr. Ivo Robotnik?",
         "isDailyDouble": false
       },
@@ -209,8 +209,8 @@
       },
       {
         "id": 4,
-        "question": "A measurment of speed named after an Austrian physicist",
-        "answer": "What is Mach (Mach number)?",
+        "question": "While nothing can beat light’s speed in a vacuum, particles moving through water can travel faster than light moves through that water, producing this eerie blue glow seen inside nuclear reactors, named after a Soviet physicist.",
+        "answer": "What is Cherenkov radiation?",
         "isDailyDouble": false
       }
     ]
