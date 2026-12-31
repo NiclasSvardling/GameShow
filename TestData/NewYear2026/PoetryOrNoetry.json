@@ -7,7 +7,7 @@
         "authorship": "famous",
         "revealLabel": "FAMOUS POEM BY A NOBEL LAUREATE",
         "byline": "Rabindranath Tagore, \"Where the Mind Is Without Fear\" (Gitanjali 35)",
-        "text": "Where the mind is without fear and the head is held high\nWhere knowledge is free\nWhere the world has not been broken up into fragments by narrow domestic walls\nWhere words come out from the depth of truth\nWhere tireless striving stretches its arms towards perfection;\nWhere the clear stream of reason has not lost its way into the dreary desert sand of dead habit\nWhere the mind is led forward by thee into ever-widening thought and action\nInto that heaven of freedom, my Father, let my country awake.",
+        "text": "Where the mind is without fear and the head is held high\nWhere knowledge is free\nWhere the world has not been broken up into fragments by narrow domestic walls\nWhere words come out from the depth of truth\nWhere tireless striving stretches its arms towards perfection\nWhere the clear stream of reason has not lost its way into the dreary desert sand of dead habit\nWhere the mind is led forward by thee into ever-widening thought and action\nInto that heaven of freedom, my Father, let my country awake.",
         "explanation": "From Gitanjali, poem 35. Tagore received the 1913 Nobel Prize in Literature.",
         "sourceLabel": "Project Gutenberg",
         "sourceUrl": "https://www.gutenberg.org/files/7164/7164-h/7164-h.htm"
@@ -17,7 +17,7 @@
         "authorship": "ai",
         "revealLabel": "WRITTEN BY AI",
         "byline": "An original AI poem",
-        "text": "At breakfast, toast declared the sky\nA library for the buttered moon.\nThe kettle filed a small complaint:\n\"Your silence whistles out of tune.\"\nI spread my plans from crust to crust;\nThe crumbs arranged them into birds.\nBy noon, the plate had left the house\nTo seek a meaning in the words.",
+        "text": "At breakfast, toast declared the sky\nA library for the buttered moon.\nThe kettle filed a small complaint:\n\"Your silence whistles out of tune.\"\nI spread my plans from crust to crust\nThe crumbs arranged them into birds.\nBy noon, the plate had left the house\nTo seek a meaning in the words.",
         "explanation": "An original poem written by AI for this game."
       },
       {
@@ -25,7 +25,7 @@
         "authorship": "host",
         "revealLabel": "WRITTEN BY THE HOST",
         "byline": "The host's own poem",
-        "text": "To pass is how the seasons learn to turn, \nthe passing of time in quiet, steady stride\nTo pass are strangers on the busy streets never spared another glance or thought. \nTo pass are loved ones slipping out of reach where we cannot go. Leaving silence, memory, and empty rooms. \nAnd though the darkest troubles come to stay, \nto pass is what they, too, must do in time.",
+        "text": "To pass is how the seasons learn to turn, \nthe passing of time in quiet, steady stride\nTo pass are strangers on the busy streets a fleeting face within a crowd, who never slow their hurried feet. \nTo pass are loved ones beyond the door where none may go. Leaving half-read books and quiet chairs. \nAnd though our darkest troubles ring and chime, \nto pass is what they, too, must do in time.",
         "explanation": "This is the poem supplied by the host."
       }
     ]
@@ -38,7 +38,7 @@
         "authorship": "famous",
         "revealLabel": "FAMOUS POEM BY A NOBEL LAUREATE",
         "byline": "W. B. Yeats, \"The Lake Isle of Innisfree\"",
-        "text": "I will arise and go now, and go to Innisfree,\nAnd a small cabin build there, of clay and wattles made;\nNine bean-rows will I have there, a hive for the honey-bee,\nAnd live alone in the bee-loud glade.\n\nAnd I shall have some peace there, for peace comes dropping slow,\nDropping from the veils of the morning to where the cricket sings;\nThere midnight's all a glimmer, and noon a purple glow,\nAnd evening full of the linnet's wings.\n\nI will arise and go now, for always night and day\nI hear lake water lapping with low sounds by the shore;\nWhile I stand on the roadway, or on the pavements grey,\nI hear it in the deep heart's core.",
+        "text": "I will arise and go now, and go to Innisfree,\nAnd a small cabin build there, of clay and wattles made\nNine bean-rows will I have there, a hive for the honey-bee,\nAnd live alone in the bee-loud glade.\n\nAnd I shall have some peace there, for peace comes dropping slow,\nDropping from the veils of the morning to where the cricket sings\nThere midnight's all a glimmer, and noon a purple glow,\nAnd evening full of the linnet's wings.\n\nI will arise and go now, for always night and day\nI hear lake water lapping with low sounds by the shore\nWhile I stand on the roadway, or on the pavements grey,\nI hear it in the deep heart's core.",
         "explanation": "First published in 1889. Yeats received the 1923 Nobel Prize in Literature.",
         "sourceLabel": "Poetry Foundation",
         "sourceUrl": "https://www.poetryfoundation.org/poems/43281/the-lake-isle-of-innisfree"
@@ -48,7 +48,7 @@
         "authorship": "ai",
         "revealLabel": "WRITTEN BY AI",
         "byline": "An original AI poem",
-        "text": "Fold Tuesday gently at the seam,\nTuck Monday's thunder out of sight.\nPress Wednesday flat beneath a book,\nThen let the corners dream all night.\n\nIf Friday leaks its golden ink,\nSet Sunday near a windowsill;\nBy dawn the week may look like weather,\nAnd time may sit, surprisingly, still.",
+        "text": "Fold Tuesday gently at the seam,\nTuck Monday's thunder out of sight.\nPress Wednesday flat beneath a book,\nThen let the corners dream all night.\n\nIf Friday leaks its golden ink,\nSet Sunday near a windowsill\nBy dawn the week may look like weather,\nAnd time may sit, surprisingly, still.",
         "explanation": "An original poem written by AI for this game."
       },
       {
@@ -69,7 +69,7 @@
         "authorship": "famous",
         "revealLabel": "FAMOUS POEM BY A PULITZER WINNER",
         "byline": "Sara Teasdale, \"There Will Come Soft Rains\"",
-        "text": "There will come soft rains and the smell of the ground,\nAnd swallows circling with their shimmering sound;\n\nAnd frogs in the pools singing at night,\nAnd wild plum trees in tremulous white,\n\nRobins will wear their feathery fire\nWhistling their whims on a low fence-wire;\n\nAnd not one will know of the war, not one\nWill care at last when it is done.\n\nNot one would mind, neither bird nor tree\nIf mankind perished utterly;\n\nAnd Spring herself, when she woke at dawn,\nWould scarcely know that we were gone.",
+        "text": "There will come soft rains and the smell of the ground,\nAnd swallows circling with their shimmering sound\n\nAnd frogs in the pools singing at night,\nAnd wild plum trees in tremulous white,\n\nRobins will wear their feathery fire\nWhistling their whims on a low fence-wire\n\nAnd not one will know of the war, not one\nWill care at last when it is done.\n\nNot one would mind, neither bird nor tree\nIf mankind perished utterly\n\nAnd Spring herself, when she woke at dawn,\nWould scarcely know that we were gone.",
         "explanation": "Teasdale won the 1918 Pulitzer Prize for Poetry for Love Songs.",
         "sourceLabel": "Academy of American Poets",
         "sourceUrl": "https://poets.org/poem/there-will-come-soft-rains"
@@ -79,7 +79,7 @@
         "authorship": "ai",
         "revealLabel": "WRITTEN BY AI",
         "byline": "An original AI poem",
-        "text": "I called the moon to ask about my bill.\nIt placed me on a crater hold.\nA distant voice said, \"Please stay still;\nYour stars are being counted, not yet sold.\"\n\nI waited through a lunar little tune,\nThen heard the sun say, \"Wrong department, friend.\"\nThe moon sent back one silver spoon\nAnd charged me for the message in the end.",
+        "text": "I called the moon to ask about my bill.\nIt placed me on a crater hold.\nA distant voice said, \"Please stay still\nYour stars are being counted, not yet sold.\"\n\nI waited through a lunar little tune,\nThen heard the sun say, \"Wrong department, friend.\"\nThe moon sent back one silver spoon\nAnd charged me for the message in the end.",
         "explanation": "An original poem written by AI for this game."
       },
       {
@@ -87,7 +87,7 @@
         "authorship": "host",
         "revealLabel": "WRITTEN BY THE HOST",
         "byline": "The host's own poem",
-        "text": "Life is like that old toolbox\n Dented edges, rusted old hinges that once we're smooth but now creak with age and every use.\n Inside, it is a cluttered history, a tangle of mismatched screws, wrenches worn polished by familiar motions, and half-used nails saved just in case. \nA hammer passed down from steadier hands, reassures that things built with care can outlast the afternoon that raised them. \nBe grateful for that toolbox, not for how clean it stayed, but for how many times it opened. ",
+        "text": "Life is like that old toolbox\n Dented edges, rusted old hinges that once we're smooth but now creak with age and every use.\n \n Inside, it is a cluttered history, a tangle of mismatched screws, wrenches worn polished by familiar motions and half-used nails saved just in case. \nA hammer passed down from steadier hands, reassures that things built with care can outlast the afternoon that raised them. \n\n Be grateful for that toolbox, not for how clean it stayed, but for how many times it opened. ",
         "explanation": "This is the poem supplied by the host."
       }
     ]
